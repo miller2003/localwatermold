@@ -1,0 +1,19 @@
+---
+// The reasons to make the call, shown right under a hero call button. Keep to Marketcall offer 8915
+// copy rules: no free/discount wording, no 24/7 or response-time promises, no superlatives.
+import Icon from "./Icon.astro";
+
+interface Props { place?: string }
+const { place = "your area" } = Astro.props;
+---
+<ul class="call-points" data-boilerplate>
+  <li><Icon name="check" size={18} /><span>Talk with a restoration company that serves {place}</span></li>
+  <li><Icon name="check" size={18} /><span>No forms, no sign-up. Just a phone call.</span></li>
+  <li><Icon name="check" size={18} /><span>Get answers on timing, insurance billing and pricing right on the call</span></li>
+</ul>
+
+<style>
+  .call-points { list-style: none; padding: 0; margin: 4px 0 14px; display: grid; gap: 6px; max-width: 56ch; }
+  .call-points li { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: 0.95rem; color: var(--ink-2); }
+  .call-points :global(svg) { flex: none; margin-top: 3px; color: var(--sage); }
+</style>

@@ -218,7 +218,7 @@ details.faq > div { padding: 0 0 14px; color: var(--ink-2); }
 .skip:focus { top: 12px; }
 
 @media (max-width: 760px) {
-  body { font-size: 16.5px; padding-bottom: 76px; }
+  body { font-size: 16.5px; padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
   .hide-sm { display: none !important; }
 }
 @media (min-width: 761px) { .hide-lg { display: none !important; } }

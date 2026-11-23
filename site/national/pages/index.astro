@@ -1,6 +1,7 @@
 ---
 import Base from "../../src/layouts/Base.astro";
 import CallButton from "../../src/components/CallButton.astro";
+import CallPoints from "../../src/components/CallPoints.astro";
 import Icon from "../../src/components/Icon.astro";
 import { SITE } from "../../src/config";
 import { STATE_SUMMARIES, TOTALS } from "../../src/lib/national";
@@ -35,6 +36,10 @@ const schema = [
         <p class="eyebrow">{SITE.taglineShort}</p>
         <h1>Water in the house? Find local help, fast.</h1>
         <p class="lede">{SITE.brand} connects homeowners with restoration companies that handle water damage, mold, fire and smoke, and flooded basements. Pick your state for county guides on what to do first and a call line to a company near you.</p>
+        <div class="cta-row">
+          <CallButton placement="home-hero" />
+        </div>
+        <CallPoints />
         <form class="finder" action="/" method="get" data-finder>
           <label for="state-select">Find your state</label>
           <div class="finder-row">
@@ -42,7 +47,7 @@ const schema = [
               <option value="">Choose a state</option>
               {STATE_SUMMARIES.map((s) => <option value={`/${s.slug}/`}>{s.name}</option>)}
             </select>
-            <button class="btn btn-call" type="submit">Go</button>
+            <button class="btn btn-ghost" type="submit">Go</button>
           </div>
         </form>
         <p class="urgent"><a href="/guides/water-damage-mold-emergency/"><strong>Water coming in, or just found mold?</strong> What to do before help arrives <span aria-hidden="true">→</span></a></p>

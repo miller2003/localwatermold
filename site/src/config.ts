@@ -28,7 +28,7 @@ const MARKETCALL_WATER: Line = {
 // (its fire listing was declined with "send fire calls through your Water Damage number"), so every call
 // button on the fire and smoke page uses this number instead of the state line.
 const CALLSCALER_FIRE = "+14155821324";
-const FIRE_PATH = "/fire-smoke-damage/";
+export const FIRE_PATH = "/fire-smoke-damage/";
 // Give a state its own entry (or byCounty numbers) when a different offer covers it.
 const LINES: Record<string, Line> = Object.fromEntries(Object.keys(STATES).map((k) => [k, MARKETCALL_WATER]));
 // The national pages (home, guides, 404) use the same line as the states.

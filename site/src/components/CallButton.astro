@@ -1,17 +1,19 @@
 ---
 import Icon from "./Icon.astro";
-import { SITE, phoneFor, formatPhone } from "../config";
+import { SITE, phoneFor, formatPhone, FIRE_PATH } from "../config";
 
 // When the line is live the button text is the number itself; the phone icon and aria-label say "call".
-interface Props { county?: string; placement: string; block?: boolean; short?: boolean }
-const { county, placement, block, short } = Astro.props;
-const number = phoneFor(county, Astro.url.pathname);
+// `label` puts a short verb before the number ("Call now"). `fire` routes the button to the fire line,
+// for fire and smoke calls on pages that aren't the fire page (e.g. the triage "Fire or smoke" panel).
+interface Props { county?: string; placement: string; block?: boolean; short?: boolean; label?: string; fire?: boolean }
+const { county, placement, block, short, label, fire } = Astro.props;
+const number = phoneFor(county, fire ? FIRE_PATH : Astro.url.pathname);
 const live = SITE.launchMode === "live" && number;
 ---
 {live ? (
   <a class="btn btn-call" style={block ? "width:100%" : undefined} href={`tel:${number}`} aria-label={`Call ${formatPhone(number!)}`} data-call={placement} data-county={county ?? "state"}>
     <Icon name="phone" />
-    <span>{formatPhone(number!)}</span>
+    <span>{label ? `${label} ${formatPhone(number!)}` : formatPhone(number!)}</span>
   </a>
 ) : (
   <a class="btn btn-call" style={block ? "width:100%" : undefined} href="/how-it-works/" data-call-preview={placement}>

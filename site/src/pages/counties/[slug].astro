@@ -4,6 +4,7 @@ import Base from "../../layouts/Base.astro";
 import CallButton from "../../components/CallButton.astro";
 import Triage from "../../components/Triage.astro";
 import CallPrep from "../../components/CallPrep.astro";
+import CallPoints from "../../components/CallPoints.astro";
 import StateMap from "../../components/StateMap.astro";
 import MonthBars from "../../components/MonthBars.astro";
 import BuiltBar from "../../components/BuiltBar.astro";
@@ -74,9 +75,10 @@ const schema = [
           <CallButton county={c.slug} placement="hero" />
           <a class="btn btn-ghost" href="#start"><Icon name="arrow" />First steps</a>
         </div>
+        <CallPoints place={`${c.short} County`} />
         <p class="small faint disclose" data-boilerplate>
-          {hours === "24-7" ? "Answered 24/7 by a participating local provider." : CALL_HOURS.window ? `Answered ${CALL_HOURS.window} by a participating local provider. Outside those hours, start with the steps below.` : "Calls go to a participating local provider. Hours vary by area; if no one answers, start with the steps below."}
-          {" "}We're a referral service and don't do the work ourselves. <a href="/how-it-works/">How it works</a>
+          {hours === "24-7" ? "Answered 24/7 by a participating local provider. " : CALL_HOURS.window ? `Answered ${CALL_HOURS.window} by a participating local provider. ` : ""}
+          We're a referral service: a participating local company does the work. <a href="/how-it-works/">How it works</a>
         </p>
       </div>
       <aside class="card glance" aria-label={`${c.short} County at a glance`}>
@@ -96,15 +98,15 @@ const schema = [
       <p class="eyebrow">Start here</p>
       <h2>What's happening?</h2>
       <p class="muted read" data-boilerplate>Pick the closest match. These steps limit the damage and protect your insurance claim. Skip anything that isn't safe.</p>
-      <Triage place={`your ${c.short} County home`} compact local={triageLocal(c)} />
+      <Triage place={`your ${c.short} County home`} compact local={triageLocal(c)} county={c.slug} area={`${c.short} County`} />
     </div>
   </section>
 
   <section class="section" id="before-you-call" data-boilerplate>
     <div class="wrap">
-      <p class="eyebrow">Before you call</p>
-      <h2>What to ask a restoration company</h2>
-      <CallPrep place={`${c.short} County`} compact />
+      <p class="eyebrow">When you call</p>
+      <h2>Tips for your call with a restoration company</h2>
+      <CallPrep place={`${c.short} County`} county={c.slug} compact />
     </div>
   </section>
 
@@ -143,6 +145,18 @@ const schema = [
           <div class="card"><MonthBars values={w.monthlyFreeze} title={`Freezing nights per month, ${w.period} average`} unit="nights" tone="cold" decimals={0} /></div>
           <div class="card"><MonthBars values={w.monthlyHeavyRain} title={`Days with 1 inch or more of rain per month, ${w.period} average`} unit="days" decimals={1} /></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-sec">
+    <div class="wrap">
+      <div class="call-band">
+        <div>
+          <p class="band-h">Dealing with water damage in {c.short} County right now?</p>
+          <p class="muted">Call to talk with a restoration company that serves {placeList(c, 3)}. Have your address handy, and get answers on timing, insurance billing and pricing right on the call.</p>
+        </div>
+        <CallButton county={c.slug} placement="mid-risk" />
       </div>
     </div>
   </section>
@@ -199,6 +213,9 @@ const schema = [
           {c.places.slice(0, 12).map((p) => <li><span>{p.name}</span><span class="faint">{int(p.population)}</span></li>)}
         </ul>
         <p class="small faint">Population from ACS {META.acsYears} 5-year estimates. Townships and unincorporated areas are covered too.</p>
+        <div class="places-call">
+          <CallButton county={c.slug} placement="communities" label="Call" />
+        </div>
       </div>
       <div>
         <p class="eyebrow">Nearby</p>
@@ -286,6 +303,12 @@ const schema = [
   .link-card:hover { border-color: var(--water); text-decoration: none; }
   .link-card > span { display: grid; gap: 2px; }
   :global(.inline) { display: inline; vertical-align: -3px; }
+  .band-sec { padding: 8px 0 clamp(32px, 5vw, 56px); }
+  .call-band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; padding: clamp(20px, 3vw, 28px); background: var(--signal-soft); border-radius: var(--r-lg); }
+  .call-band > div { flex: 1 1 420px; }
+  .band-h { font: 600 clamp(1.2rem, 2.4vw, 1.45rem)/1.25 var(--serif); color: var(--ink); margin: 0 0 6px; }
+  .call-band .muted { margin: 0; color: var(--ink-2); }
+  .places-call { margin-top: 16px; }
   .closing { background: var(--sunk); }
   .closing-grid { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
   .closing h2 { margin-bottom: 6px; }

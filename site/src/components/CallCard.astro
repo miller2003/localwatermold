@@ -1,0 +1,34 @@
+---
+// The call card inside guide bodies. On phones the article sidebar (and its call button) drops below
+// the whole article, so the body itself has to offer the call where a reader decides they need help.
+// Offer 8915 copy rules apply: no free/discount wording, no 24/7 or response-time promises.
+import CallButton from "./CallButton.astro";
+
+interface Props { place: string; placement: string; slim?: boolean; class?: string }
+const { place, placement, slim = false, class: cls } = Astro.props;
+---
+{slim ? (
+  <aside class:list={["call-card", "slim", cls]} aria-label="Get help now">
+    <p><strong>Dealing with this right now?</strong> Talk with a restoration company that serves {place}.</p>
+    <CallButton placement={placement} label="Call" />
+  </aside>
+) : (
+  <aside class:list={["call-card", cls]} aria-label="Get help now">
+    <p class="cc-h">Need a restoration company for this?</p>
+    <p class="cc-b">One call connects you with a participating company that serves {place}. No forms or sign-up. Ask how soon they can come out, whether they bill your insurer, and how they price the job, all on the same call.</p>
+    <CallButton placement={placement} label="Call" />
+    <p class="cc-f">We're a referral service: a participating local company does the work. <a href="/how-it-works/">How it works</a></p>
+  </aside>
+)}
+
+<style>
+  .call-card { display: grid; gap: 12px; justify-items: start; margin: 32px 0; padding: 22px 24px; background: var(--signal-soft); border-radius: var(--r-lg); }
+  .call-card p { margin: 0; }
+  .cc-h { font: 600 1.2rem/1.3 var(--serif); color: var(--ink); }
+  .cc-b { color: var(--ink-2); }
+  .cc-f { font-size: 0.82rem; color: var(--ink-3); }
+  .cc-f a { color: var(--ink-2); }
+  .slim { margin: 0 0 32px; padding: 16px 18px; }
+  .slim p { color: var(--ink-2); }
+  .slim strong { color: var(--ink); }
+</style>

@@ -4,6 +4,7 @@ import Base from "./Base.astro";
 import CallButton from "../components/CallButton.astro";
 import CountyGrid from "../components/CountyGrid.astro";
 import CallPrep from "../components/CallPrep.astro";
+import CallPoints from "../components/CallPoints.astro";
 import StateMap from "../components/StateMap.astro";
 import Icon from "../components/Icon.astro";
 import { SITE } from "../config";
@@ -55,6 +56,7 @@ if (faq.length) {
         <CallButton placement="service-hero" />
         <a class="btn btn-ghost" href="#counties"><Icon name="map" />Find your county</a>
       </div>
+      <CallPoints place={`your ${S.name} county`} />
       <p class="small faint">{SITE.brand} is a referral service. A participating local company answers the call and does the work.</p>
     </div>
   </section>
@@ -63,9 +65,9 @@ if (faq.length) {
 
   <section class="section" id="before-you-call">
     <div class="wrap">
-      <p class="eyebrow">Before you call</p>
-      <h2>What to ask a {props.name.toLowerCase()} company</h2>
-      <p class="muted read">A few minutes on the phone now saves surprises on the bill later. Have these details handy, and get answers to these questions before anyone starts work.</p>
+      <p class="eyebrow">When you call</p>
+      <h2>Tips for your call with a {props.name.toLowerCase()} company</h2>
+      <p class="muted read">A few extra minutes on the phone now saves surprises on the bill later. Have these details in front of you, and work through these questions on the call before anyone starts work.</p>
       <CallPrep place={S.name} />
     </div>
   </section>

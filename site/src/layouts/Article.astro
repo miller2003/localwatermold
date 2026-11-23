@@ -2,6 +2,7 @@
 import { S, NATIONAL } from "../lib/state";
 import Base from "./Base.astro";
 import CallButton from "../components/CallButton.astro";
+import CallCard from "../components/CallCard.astro";
 import Icon from "../components/Icon.astro";
 import { SITE } from "../config";
 import { p } from "../lib/paths";
@@ -44,6 +45,11 @@ body = body.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/g, (m, attrs: string, inner: st
   toc.push({ id, text });
   return `<h2${attrs} id="${id}">${inner}</h2>`;
 });
+// Split the body before the middle h2 so a call card can sit mid-article (guides with 4+ sections).
+const h2At = [...body.matchAll(/<h2[\s>]/g)].map((m) => m.index!);
+const cut = h2At.length >= 4 ? h2At[Math.floor(h2At.length / 2)] : -1;
+const [bodyA, bodyB] = cut > 0 ? [body.slice(0, cut), body.slice(cut)] : [body, ""];
+const callPlace = NATIONAL ? "your area" : `your ${S.name} county`;
 const wordCount = (body.replace(/<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ").match(/\b[\w'’-]+\b/g) ?? []).length
   + summary.join(" ").split(/\s+/).length + faq.reduce((n, f) => n + (f.q + " " + f.a).split(/\s+/).length, 0);
 
@@ -97,7 +103,11 @@ const reviewed = new Date(reviewedOn + "T12:00:00Z").toLocaleDateString("en-US",
             <ul>{summary.map((s) => <li set:html={s} />)}</ul>
           </aside>
         )}
-        <Fragment set:html={body} />
+        <CallCard place={callPlace} placement="article-top" slim class="sm-only" />
+        <Fragment set:html={bodyA} />
+        {bodyB && <CallCard place={callPlace} placement="article-mid" />}
+        {bodyB && <Fragment set:html={bodyB} />}
+        <CallCard place={callPlace} placement="article-end" />
         {faq.length > 0 && (
           <section class="faqs">
             <h2 id="faq">Frequently asked questions</h2>
@@ -170,5 +180,7 @@ const reviewed = new Date(reviewedOn + "T12:00:00Z").toLocaleDateString("en-US",
   .sources { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); }
   .sources h2 { font-size: 1.1rem; margin-top: 0; }
   :global(.prose h2[id]) { scroll-margin-top: 84px; }
+  .art-grid :global(.sm-only) { display: none; }
+  @media (max-width: 960px) { .art-grid :global(.sm-only) { display: grid; } }
   @media (max-width: 960px) { .art-grid { grid-template-columns: 1fr; gap: 32px; } .side { position: static; } .art-head { margin-left: auto; } .toc { display: none; } }
 </style>
