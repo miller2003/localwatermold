@@ -23,8 +23,11 @@ interface Props {
   faq?: { q: string; a: string }[];
   // Topics for schema.org "about", e.g. ["Water damage", "Homeowners insurance"].
   about?: string[];
+  // ISO dates for guides added after launch; they default to the site-wide dates in config.ts.
+  published?: string;
+  reviewed?: string;
 }
-const { title, seoTitle, description, eyebrow, dek, path, crumbs, sources = [], related = [], summary = [], faq = [], about = [] } = Astro.props;
+const { title, seoTitle, description, eyebrow, dek, path, crumbs, sources = [], related = [], summary = [], faq = [], about = [], published = SITE.published, reviewed: reviewedOn = SITE.lastReviewed } = Astro.props;
 const origin = Astro.site!.origin;
 const url = `${origin}${p(path)}`;
 
@@ -53,8 +56,8 @@ const schema: Record<string, unknown>[] = [{
   mainEntityOfPage: { "@id": `${url}#webpage` },
   isPartOf: { "@id": `${origin}/#site` },
   inLanguage: "en-US",
-  datePublished: SITE.published,
-  dateModified: SITE.lastReviewed,
+  datePublished: published,
+  dateModified: reviewedOn,
   wordCount,
   image: { "@type": "ImageObject", url: new URL(`/og-${NATIONAL ? "us" : S.key}.png`, origin).href, width: 1200, height: 630 },
   publisher: { "@id": `${origin}/#org` },
@@ -73,7 +76,7 @@ if (faq.length) {
     mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   });
 }
-const reviewed = new Date(SITE.lastReviewed + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+const reviewed = new Date(reviewedOn + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 ---
 <Base title={seoTitle ?? `${title} | ${SITE.brand}`} description={description} crumbs={crumbs} schema={schema} ogType="article">
   <article>
@@ -83,7 +86,7 @@ const reviewed = new Date(SITE.lastReviewed + "T12:00:00Z").toLocaleDateString("
       <p class="lede">{dek}</p>
       <p class="small faint byline">
         {SITE.reviewer ? <>Reviewed by {SITE.reviewer.name}, {SITE.reviewer.credential}. </> : null}
-        Last reviewed <time datetime={SITE.lastReviewed}>{reviewed}</time>. <a href="/editorial-policy/">How we write and check these guides</a>
+        Last reviewed <time datetime={reviewedOn}>{reviewed}</time>. <a href="/editorial-policy/">How we write and check these guides</a>
       </p>
     </header>
     <div class="wrap art-grid">

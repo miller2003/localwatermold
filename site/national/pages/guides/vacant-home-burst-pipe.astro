@@ -1,0 +1,146 @@
+---
+import Article from "../../../src/layouts/Article.astro";
+import { SEASONAL_FREEZE, onePerState } from "../../../src/lib/winter-data";
+import { DATA_META } from "../../../src/lib/national";
+
+const period = DATA_META.weatherPeriod.replace(/[^\d]+/g, "–");
+const seasonal = onePerState(SEASONAL_FREEZE(25, 60), 10);
+---
+<Article
+  title="Vacant, seasonal or second home in winter: keeping pipes from bursting while no one is there"
+  seoTitle="Vacant or Seasonal Home in Winter: Stop Pipes Bursting"
+  description="Heat on or drain down? How to winterize an empty, seasonal or second home, monitor it, check it, and what to do when you arrive and find it frozen."
+  eyebrow="Guide · Prevention"
+  dek="Empty houses don't lose pipes more often than occupied ones. They lose them more expensively. A split line in a home where nobody hears it can run for days or weeks, and the claim that follows asks questions about what you did before you left."
+  path="/guides/vacant-home-burst-pipe/"
+  crumbs={[{ name: "Guides", href: "/guides/" }, { name: "Vacant or seasonal home in winter", href: "/guides/vacant-home-burst-pipe/" }]}
+  about={["Vacant homes", "Seasonal homes", "Winterizing plumbing", "Frozen pipes"]}
+  published="2026-11-22"
+  reviewed="2026-11-22"
+  summary={[
+    "<strong>You have two safe options for a cold, empty house:</strong> keep it heated (commonly guided at no lower than about 55°F), or shut off the water and drain the system. Doing neither is the choice insurers and courts look at when a freeze claim is disputed.",
+    "<strong>Keeping the heat on is only as reliable as the power and fuel.</strong> A power outage or an empty propane tank in a cold snap ends the plan within hours. Add temperature alerts and a backup.",
+    "<strong>Shutting off the main water when you leave</strong> limits a supply-line failure to the water already in the pipes, even if you also keep the heat on.",
+    "<strong>Drain-down winterizing</strong> means emptying every line, the water heater and fixtures, and adding non-toxic plumbing antifreeze to the traps. Hydronic heating systems should be handled by a professional.",
+    "<strong>If you arrive and the house is frozen,</strong> don't restore heat and water together. Warm the house gradually, open the main slowly with a faucet open, and watch for leaks.",
+  ]}
+  faq={[
+    { q: "What temperature should I keep an empty house in winter?", a: "The figure most often given by insurers and the American Red Cross is no lower than about 55°F, and some guidance suggests 60°F for poorly insulated houses or plumbing in exterior walls. Your policy may not name a number, but it expects you to use reasonable care to maintain heat, so a thermostat setting you can show is stronger than a vague answer. A colder setting saves little and gives up a margin you may need in a hard freeze." },
+    { q: "Is it better to drain the pipes or keep the heat on?", a: "Both are accepted ways to protect an empty house. Keeping the heat on is simpler for a place you visit often or may need to enter quickly, but depends on power and fuel. Draining the system removes the water that can freeze, and is a better fit for a cabin that will sit for months with no one checking it, if it's done thoroughly." },
+    { q: "Does a neighbor checking the house satisfy my insurance?", a: "Not by itself. A visitor can catch a problem early, but a policy condition to maintain heat or drain the system is about the house's condition. Regular checks are a good addition, not a substitute. Keep a log of who visited and when." },
+    { q: "How do I winterize a house's plumbing myself?", a: "Shut off the main and open every faucet, high and low, including outdoor faucets. Flush toilets and drain tanks and bowls. Turn off the water heater first, then drain it. Disconnect and drain washing machine and dishwasher hoses, and put plumbing antifreeze (propylene glycol) in every trap. Many people hire a plumber to blow out the lines with compressed air." },
+    { q: "Can I use car antifreeze in my plumbing traps?", a: "No. Automotive antifreeze is usually ethylene glycol, which is toxic and shouldn't go into household plumbing. Use a non-toxic propylene glycol product sold as RV or plumbing antifreeze." },
+    { q: "My smart sensors didn't warn me. Why?", a: "Wi-Fi sensors and thermostats go offline when the power or the internet fails, which is exactly what often happens during a winter storm. Pick devices with battery backup and a cellular or hub connection, set an alert for when a device stops reporting, and test them before you leave." },
+  ]}
+  related={[
+    { href: "/guides/pipe-burst-while-away/", label: "Came home to a burst pipe" },
+    { href: "/guides/vacant-home-water-damage-insurance-exclusion/", label: "Vacancy and unoccupied exclusions" },
+    { href: "/guides/does-insurance-cover-frozen-pipes/", label: "Frozen pipes and insurance" },
+    { href: "/guides/burst-pipe-what-to-do/", label: "Burst pipe: the first hour" },
+    { href: "/water-damage-statistics/", label: "Water damage risk by state" },
+  ]}
+  sources={[
+    { label: "Amica: What temperature to keep a vacant home in winter", href: "https://www.amica.com/en/resources/home/maintenance/vacant-home-temperature.html" },
+    { label: "Chubb: Ways to prevent frozen pipes", href: "https://www.chubb.com/us-en/individuals-families/resources/ways-to-prevent-frozen-pipes.html" },
+    { label: "Michigan Emergency Management: Preventing frozen pipes", href: "https://www.michigan.gov/miready/be-informed/winter-prep/preventing-frozen-pipes" },
+    { label: "Maine Emergency Management Agency: Preventing or thawing frozen water pipes", href: "https://www.maine.gov/mema/maine-prepares/home-preparedness/preventing-thawing-frozen-pipes" },
+    { label: "NAIC: Will my homeowners insurance policy cover water damage from a burst pipe?", href: "https://content.naic.org/article/will-my-homeowners-insurance-policy-cover-water-damage-burst-pipe" },
+    { label: "U.S. Census Bureau: American Community Survey housing occupancy and vacancy", href: "https://www.census.gov/programs-surveys/acs" },
+    { label: "NOAA NCEI: nClimGrid-Daily", href: "https://www.ncei.noaa.gov/products/land-based-station/nclimgrid-daily" },
+  ]}
+>
+  <h2>Why empty houses are expensive to lose</h2>
+  <p>A pipe in an occupied house that splits at 2 a.m. gets noticed: a hiss, a drop in pressure, a wet spot. Within an hour someone closes a valve. In an empty house the same split can run for as long as the supply holds, through nights, days and weekends, with the heat possibly off as well. Add the delay in finding out, and the usual result is water through two or three floors, soaked insulation, mold starting by the time you arrive, and a claim in which the first questions are about what you did before you left.</p>
+  <p>The categories of house this describes are bigger than they sound: seasonal and second homes, a house of a relative who moved into care, one inherited and not yet sold, a rental between tenants, a home listed for sale after the owners moved. They differ in details but share one problem, which is that for some stretch of the winter, no one is there.</p>
+
+  <h2>Where the empty-house risk and the hard winters overlap</h2>
+  <p>The Census counts seasonal and second homes as vacant, along with homes for rent or sale, so a high vacancy rate in a cold county is a rough marker of houses that sit empty through winter. These are the counties with pages on this site where at least 25% of homes were vacant and the average year brought 60 or more pipe-freeze nights (lows of 20°F or colder), one per state, using NOAA daily data for {period}.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>County</th><th>Homes vacant</th><th>Pipe-freeze nights a year</th><th>Coldest day in period</th></tr></thead>
+      <tbody>
+        {seasonal.map((c) => (
+          <tr><td><a href={c.url}>{c.name}, {c.abbr}</a></td><td>{Math.round(c.vacancyPct)}%</td><td>{Math.round(c.pipeNights)}</td><td>{Math.round(c.coldest)}°F</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">Vacancy is from the Census Bureau's American Community Survey, which counts seasonal homes as vacant. Weather figures are county averages, not the reading at any one property. See <a href="/data-sources/">our data and methods</a>.</p>
+
+  <h2>Choosing a strategy: heat on or drain down</h2>
+  <p>There are two standard ways to protect an empty house in freezing weather, and they work in different ways. The first keeps water from freezing by keeping the building warm. The second removes the water from the system, so there's nothing to freeze.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th></th><th>Keep it heated</th><th>Drain it down</th></tr></thead>
+      <tbody>
+        <tr><td><strong>How it protects</strong></td><td>Keeps pipes above freezing</td><td>Removes water from pipes, tanks and traps</td></tr>
+        <tr><td><strong>Fits</strong></td><td>Homes visited often, short absences, houses for sale or rent</td><td>Cabins and seasonal homes left for weeks or months</td></tr>
+        <tr><td><strong>Main weakness</strong></td><td>Power outage, fuel running out, furnace failure, a thermostat set too low</td><td>Missed spots: a trap, a toilet tank, a dishwasher, a low point in a line</td></tr>
+        <tr><td><strong>Work to set up</strong></td><td>Low. Set the thermostat, check fuel, add alerts.</td><td>Moderate to high. Often done by a plumber.</td></tr>
+        <tr><td><strong>If it fails</strong></td><td>A burst while no one's home. The supply stays on.</td><td>A leak when water is turned on, or traps that freeze and crack</td></tr>
+        <tr><td><strong>Sensible add-on</strong></td><td>Shut off the main water even though the heat is on</td><td>Heat set low, if possible, to protect the building itself</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>If you keep the heat on</h2>
+  <ul>
+    <li><strong>Set the thermostat no lower than about 55°F.</strong> That's the figure insurers and the American Red Cross most often give, and it leaves a margin if the weather outpaces the furnace. Go a few degrees higher if pipes run through exterior walls, a crawl space or an unheated garage. Some policies set a number, and some don't. Check yours.</li>
+    <li><strong>Plan for the failure of the heat itself.</strong> Check fuel levels before you leave (oil and propane tanks drain faster than people estimate), have the furnace serviced in the fall, and consider a battery backup or generator transfer switch for houses in places with frequent winter outages.</li>
+    <li><strong>Shut off the main water supply anyway.</strong> This is the single most useful extra step. With the main closed, a split supply line can only leak what's already in the pipes. Leave the heat on, turn off the water heater at its breaker or gas control, and open a low faucet to drain the lines. The exception is a house with a fire sprinkler system, which needs its water and heat.</li>
+    <li><strong>Open cabinet doors</strong> on sinks that sit on exterior walls, and leave interior doors open so warm air circulates.</li>
+    <li><strong>Insulate the exposed runs</strong> in crawl spaces, garages and attics, and seal gaps around pipes and cables where outside air enters.</li>
+    <li><strong>Add alerts.</strong> A thermostat or temperature sensor that texts you when the indoor temperature falls under, say, 45°F gives you hours rather than days of warning. Set an alert for loss of connection too.</li>
+  </ul>
+
+  <h2>If you drain the system</h2>
+  <p>Drain-down winterizing is not complicated, but it's easy to miss something, and the thing you miss is the thing that freezes. A thorough job covers:</p>
+  <ol class="steps">
+    <li><strong>Turn off power to the water heater</strong> at the breaker, or the gas control to off. Do this before draining, so an electric element doesn't run dry.</li>
+    <li><strong>Close the main and open every faucet,</strong> hot and cold, upstairs and down, including outdoor faucets and showers. Drain the water heater through its drain valve to a floor drain or the outdoors.</li>
+    <li><strong>Flush every toilet</strong> and drain the tanks. Sponge out the bowls.</li>
+    <li><strong>Disconnect and drain</strong> washing machine hoses, the dishwasher, ice-maker lines and any water filter housings.</li>
+    <li><strong>Blow out the lines.</strong> Compressed air through a fitting at the main or a hose bib pushes remaining water out of low spots. Many people pay a plumber, since too much pressure can damage fixtures.</li>
+    <li><strong>Pour non-toxic plumbing antifreeze (propylene glycol)</strong> into every drain trap, toilet bowl and tank, so water sitting in them can't freeze and crack the fixture. Never use automotive antifreeze, which is ethylene glycol and toxic.</li>
+    <li><strong>Drain irrigation and well systems,</strong> including the pressure tank on a private well.</li>
+    <li><strong>Leave a note on the main</strong> with the date and who did it, and tag the shutoff so the next person doesn't turn the water on with fixtures open.</li>
+  </ol>
+  <p>Hot-water or steam <strong>heating systems (boilers and radiant floors)</strong> are different. Draining them is not the same as draining the plumbing, and refilling is a specialist job. Ask the person who services the boiler about antifreeze loops or a minimum heat setting before you decide to leave a boiler house without heat.</p>
+
+  <h2>Monitoring that works in a storm</h2>
+  <p>Smart sensors are good, but the way they fail should be part of the plan. The most likely moment for a freeze is during a winter storm, and that is also when power and internet drop, which takes ordinary Wi-Fi sensors and thermostats offline.</p>
+  <ul>
+    <li>Choose a <strong>temperature sensor with a battery</strong> and a cellular or hub connection, and put it in the coldest part of the house, such as the crawl space, garage or the room over it.</li>
+    <li>Set an alert that fires when a device <strong>stops reporting,</strong> not just when a reading is bad.</li>
+    <li>Use <strong>water-leak sensors</strong> at the water heater, under sinks, behind the washer and in the basement low point.</li>
+    <li>Consider a <strong>shutoff valve</strong> that closes the main when a sensor trips. Some are tied to leak sensors, and others watch for abnormal flow.</li>
+    <li><strong>Test everything</strong> before you leave. Trip a sensor with a wet paper towel and see that the alert arrives.</li>
+  </ul>
+
+  <h2>Checks by a person</h2>
+  <p>A neighbor, relative or caretaker who looks in every few days catches problems a sensor misses. Make it easy for them: where the main shutoff is, how to close it, the thermostat setting you expect, your phone number and the plumber's. Ask them to note the date, time and temperature each visit, and to take a photo of the thermostat. In a cold snap, ask for a check every day or two. A log of those visits is useful evidence if a claim follows. It doesn't replace heating the house or draining it, though. A policy that expects heat or a drained system expects the house to be in that condition, regardless of who looks in.</p>
+
+  <h2>Rentals between tenants, houses for sale, and inherited homes</h2>
+  <p>These are the cases that slip. The owner isn't thinking of the house as vacant, because it's for sale, or in probate, or between leases. Keep the heat on and have the main shut off if there's a gap between visits. Tell your insurer when the occupancy changes: a house listed for sale, a house that stays empty for a month or more, or a house being renovated can fall under different terms. See <a href="/guides/vacant-home-water-damage-insurance-exclusion/">vacancy and unoccupied exclusions</a>.</p>
+
+  <h2>If you arrive and the house is cold</h2>
+  <ol class="steps">
+    <li><strong>Look before you heat.</strong> Check for ice, wet floors and ceilings and the sound of water. If anything is leaking, close the main and start with <a href="/guides/burst-pipe-what-to-do/">burst pipe: the first hour</a>.</li>
+    <li><strong>Raise the temperature gradually.</strong> A sudden swing from below freezing to a warm house can cause frozen pipes to thaw all at once, and any split that was sealed by ice can start to leak.</li>
+    <li><strong>Open the main slowly with a faucet open</strong> and watch the lines, ceilings and walls for several minutes. Check the water heater, outdoor faucets and the bottom of the house.</li>
+    <li><strong>Don't thaw a pipe with a torch or open flame.</strong> A hair dryer or warm towels, starting near the faucet, is the safer way.</li>
+    <li><strong>If something split,</strong> read <a href="/guides/pipe-burst-while-away/">came home to a burst pipe</a>.</li>
+  </ol>
+
+  <h2>Before you leave: the one-page checklist</h2>
+  <ul>
+    <li>Decide: heat on, or drain down. Write down which, and the date.</li>
+    <li>Main shutoff closed (heat-on houses) or whole system drained (drain-down houses).</li>
+    <li>Thermostat at no lower than about 55°F for heat-on houses. Fuel checked. Furnace serviced.</li>
+    <li>Water heater off. Washer and dishwasher hoses closed or disconnected.</li>
+    <li>Sensors with battery backup in place, alerts tested, a "stopped reporting" alert on.</li>
+    <li>Someone assigned to check the house, with a key, instructions and a log.</li>
+    <li>Your insurer told if the home will be empty for an extended period.</li>
+    <li>The numbers for the water utility, your plumber and your insurance claims line saved in your phone.</li>
+  </ul>
+</Article>

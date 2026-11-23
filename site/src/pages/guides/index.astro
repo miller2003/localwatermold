@@ -39,7 +39,8 @@ const groups = [
     ],
   },
   { name: "Inside the industry", items: nat("insider") },
-];
+  { name: "Data and research", items: nat("research") },
+].filter((g) => g.items.length);
 const origin = Astro.site!.origin;
 const schema = [{
   "@type": "ItemList",

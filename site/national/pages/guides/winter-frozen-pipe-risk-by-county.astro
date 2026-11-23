@@ -1,0 +1,163 @@
+---
+import Article from "../../../src/layouts/Article.astro";
+import { STATE_STATS, DATA_META } from "../../../src/lib/national";
+import { REGULAR_FREEZE, RARE_DEEP_FREEZE, OLD_HOMES_FREEZE, onePerState, coldestEvents, winterSummary, monthDay } from "../../../src/lib/winter-data";
+
+const period = DATA_META.weatherPeriod.replace(/[^\d]+/g, "–");
+const sum = winterSummary();
+const events = coldestEvents(5);
+const regular = onePerState(REGULAR_FREEZE(10000), 10);
+const rareDeep = onePerState(RARE_DEEP_FREEZE(50000), 12);
+const oldHomes = onePerState(OLD_HOMES_FREEZE(25000, 45), 10);
+const states = [...STATE_STATS].sort((a, b) => b.pipeRiskNights - a.pipeRiskNights);
+const pct = (n: number, d: number) => Math.round((n / d) * 100);
+const r = (n: number) => Math.round(n);
+const top3 = states.slice(0, 3);
+const bottom = states[states.length - 1];
+const deepest = r(Math.min(...rareDeep.map((c) => c.coldest)));
+const shallowest = r(Math.max(...rareDeep.map((c) => c.coldest)));
+---
+<Article
+  title="Frozen pipe risk by county: where freezes are routine, and where they're rare but deep"
+  seoTitle="Frozen Pipe Risk by County: Ranked With NOAA Data, 25 States"
+  description={`Pipe-freeze nights, coldest days and housing age for ${sum.counties.toLocaleString("en-US")} counties, from ${period} NOAA and Census data. Where freezes are routine, and where rare but deep.`}
+  eyebrow="Data · Winter research"
+  dek={`Frozen-pipe risk isn't a north-to-south gradient. In the coldest counties, plumbing is built for it. In much of the Ohio Valley and mid-South, the freeze is rare, the pipes aren't built for it, and when it comes it can be the coldest day in a decade. Here are the counties, ranked, from ${period} data.`}
+  path="/guides/winter-frozen-pipe-risk-by-county/"
+  crumbs={[{ name: "Guides", href: "/guides/" }, { name: "Frozen pipe risk by county", href: "/guides/winter-frozen-pipe-risk-by-county/" }]}
+  about={["Frozen pipes", "Winter weather", "County weather data", "Housing age"]}
+  published="2026-11-23"
+  reviewed="2026-11-23"
+  summary={[
+    `<strong>${sum.belowZero.toLocaleString("en-US")} of ${sum.counties.toLocaleString("en-US")} counties (${pct(sum.belowZero, sum.counties)}%)</strong> had a day with a county-average low of 0°F or colder at least once in ${period}.`,
+    `<strong>Counties with few pipe-freeze nights aren't safe from deep cold.</strong> Of the ${sum.mild.toLocaleString("en-US")} counties that average fewer than 25 nights a year at 20°F or colder, ${sum.mildBelowZero.toLocaleString("en-US")} still saw a day at 0°F or below. Plumbing there is least likely to be built for it.`,
+    `<strong>Five cold events set the coldest day of the period</strong> in ${pct(events.covered, events.total)}% of counties: ${events.top.map((e) => e.label).join(", ")}.`,
+    `<strong>The most routine freezes</strong> are in the Upper Midwest and northern New York, where a typical year has over a hundred nights at 20°F or colder in the coldest counties, and where a large share of homes are seasonal and often empty.`,
+    "<strong>This is a baseline, not a forecast.</strong> It describes the past decade's weather and housing in each county, and the pages for each county show the details.",
+  ]}
+  faq={[
+    { q: "What is a pipe-freeze night?", a: "We count a night as a pipe-freeze night when the county's daily low temperature is 20°F or colder, a level at which pipes in exterior walls, attics, crawl spaces and unheated garages can freeze, especially if the cold lasts for hours. It's a measure of how often conditions are dangerous, not a prediction that pipes will freeze." },
+    { q: "Where does this data come from?", a: `Weather is NOAA's nClimGrid-Daily county averages for ${period}, a public-domain dataset. Housing age, vacancy and population come from the U.S. Census Bureau's American Community Survey (${DATA_META.acsRelease}). Each county page on this site shows its own figures, and the data sources page explains the methods.` },
+    { q: "Does a low pipe-freeze count mean my pipes are safe?", a: `No. A county with few freezing nights can still have one extreme cold snap that exposes pipes never designed for it. The counties in the rare-but-deep table averaged fewer than 25 pipe-freeze nights a year, yet their coldest days in the period ran from ${shallowest}°F to ${deepest}°F.` },
+    { q: "Why do vacant homes matter in a freeze study?", a: "A burst pipe in an empty house can run for days or weeks before anyone notices, which turns a repair into a major loss. In several of the coldest counties, a large share of homes are seasonal or otherwise vacant, so the same freeze does more damage there." },
+    { q: "Is this a forecast for this winter?", a: "No. It uses weather from the past decade to show how often, and how deeply, each county has frozen. A mild winter in a high-risk county is still a high-risk county, and a single outbreak of Arctic air can reach counties that rarely see it." },
+    { q: "Why are some counties missing?", a: "We cover 25 states, and only counties with at least 10,000 residents, plus a small number of exceptions, have pages. County-average weather also smooths over local conditions, such as a valley that's colder than the county as a whole." },
+  ]}
+  related={[
+    { href: "/guides/burst-pipe-what-to-do/", label: "Burst pipe: the first hour" },
+    { href: "/guides/vacant-home-burst-pipe/", label: "Vacant, seasonal and second homes" },
+    { href: "/guides/does-insurance-cover-frozen-pipes/", label: "Frozen pipes and insurance" },
+    { href: "/water-damage-statistics/", label: "Water damage risk by state" },
+    { href: "/data-sources/", label: "Our data and methods" },
+  ]}
+  sources={[
+    { label: "NOAA NCEI: nClimGrid-Daily", href: "https://www.ncei.noaa.gov/products/land-based-station/nclimgrid-daily" },
+    { label: "U.S. Census Bureau: American Community Survey", href: "https://www.census.gov/programs-surveys/acs" },
+    { label: "Michigan Emergency Management: Preventing frozen pipes", href: "https://www.michigan.gov/miready/be-informed/winter-prep/preventing-frozen-pipes" },
+    { label: "University of Illinois Extension: Water pipes", href: "https://extension.illinois.edu/disasters/water-pipes" },
+    { label: "Triple-I: Facts + Statistics: Homeowners and renters insurance", href: "https://www.iii.org/fact-statistic/facts-statistics-homeowners-and-renters-insurance" },
+  ]}
+>
+  <h2>What we measured</h2>
+  <p>For each of the {sum.counties.toLocaleString("en-US")} counties in our 25 states that has a page on this site, we took ten winters of NOAA daily temperature data ({period}) and counted how often, and how deeply, the county froze. Alongside it we put Census data on the age of the housing and how many homes sit vacant. Three weather measures matter here:</p>
+  <ul>
+    <li><strong>Pipe-freeze nights:</strong> the average number of days a year with a low of 20°F or colder. It's the threshold commonly given for pipes in unprotected spaces to be at risk.</li>
+    <li><strong>Freezing nights:</strong> days with a low at or below 32°F.</li>
+    <li><strong>Coldest day in the period:</strong> the coldest daily low the county's average recorded in {period}, and when.</li>
+  </ul>
+  <p>All of it is county-wide averages. A hollow, a hilltop or an unheated garage will be colder or warmer than the county figure, so treat every number here as a guide to relative risk and a reason to look at your own pipes, not a measurement of them.</p>
+
+  <h2>Finding one: freezes are routine in the north, and plumbing there is built for it</h2>
+  <p>The counties with the most pipe-freeze nights are in northern Minnesota, Wisconsin and Michigan's Upper Peninsula, and in the Adirondacks, where the coldest county averages {r(regular[0].pipeNights)} nights a year at 20°F or colder. Builders and plumbers there design for hard freezes as a matter of course: service lines below the frost line, runs kept inside the heated part of the house. Failures still happen, but a freeze is an expected event, not a surprise.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>County</th><th>Pipe-freeze nights a year</th><th>Freezing nights a year</th><th>Coldest day in period</th><th>Homes built before 1960</th><th>Homes vacant</th></tr></thead>
+      <tbody>
+        {regular.map((c) => (
+          <tr><td><a href={c.url}>{c.name}, {c.abbr}</a></td><td>{r(c.pipeNights)}</td><td>{r(c.freezeNights)}</td><td>{r(c.coldest)}°F, {monthDay(c.coldestDate)}</td><td>{r(c.pre1960)}%</td><td>{r(c.vacancyPct)}%</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">The most pipe-freeze nights in each state's coldest county with at least 10,000 residents, one county per state, ten highest. Source: NOAA nClimGrid-Daily and the Census ACS.</p>
+  <p>What stands out is the last column. Several of the coldest counties are the ones with the most vacant homes, which is mostly seasonal housing. A house that's cold for months and empty for weeks is where one failure becomes a large claim. The vacancy and heat-or-drain questions are covered in <a href="/guides/vacant-home-burst-pipe/">keeping a vacant or seasonal home from freezing</a> and <a href="/guides/vacant-home-water-damage-insurance-exclusion/">vacancy and unoccupied exclusions</a>.</p>
+
+  <h2>Finding two: the Ohio Valley and mid-South freeze rarely, but when they do, it's deep</h2>
+  <p>A county can average only a handful of nights a year at 20°F or colder and still get one that reaches well below zero. Ten years is a short record, but it already shows it. Of the {sum.mild.toLocaleString("en-US")} counties in our data that average fewer than 25 pipe-freeze nights a year, {sum.mildTenOrLess.toLocaleString("en-US")} had a coldest day at 10°F or below, and {sum.mildBelowZero.toLocaleString("en-US")} reached 0°F or colder.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>County</th><th>Pipe-freeze nights a year</th><th>Coldest day in period</th><th>Homes built before 1960</th></tr></thead>
+      <tbody>
+        {rareDeep.map((c) => (
+          <tr><td><a href={c.url}>{c.name}, {c.abbr}</a></td><td>{r(c.pipeNights)}</td><td>{r(c.coldest)}°F, {monthDay(c.coldestDate)}</td><td>{r(c.pre1960)}%</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">Counties with at least 50,000 residents that average fewer than 25 pipe-freeze nights a year and reached 5°F or colder, ordered by coldest day, one per state.</p>
+  <p>This is the pattern that turns a cold snap into a disaster. Our reading of the pattern, which this data doesn't measure directly: houses in these counties are more likely to have supply lines in crawl spaces, attics and exterior walls with little insulation, because most winters that's fine. Owners are less likely to have the habit of dripping faucets or to know where the main shutoff is. The loss isn't proportional to how cold it usually is. It's proportional to how unready the house is when the cold arrives.</p>
+
+  <h2>Finding three: a handful of cold events account for almost every county's coldest day</h2>
+  <p>The coldest day in {period} wasn't scattered across ten winters. It clustered in a few outbreaks of Arctic air:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Cold event</th><th>Counties where it set the period's coldest day</th><th>Share of {sum.counties.toLocaleString("en-US")} counties</th></tr></thead>
+      <tbody>
+        {events.top.map((e) => (
+          <tr><td>{e.label}</td><td>{e.count.toLocaleString("en-US")}</td><td>{pct(e.count, events.total)}%</td></tr>
+        ))}
+        <tr><td><strong>All five</strong></td><td><strong>{events.covered.toLocaleString("en-US")}</strong></td><td><strong>{pct(events.covered, events.total)}%</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Large outbreaks like these reach counties that don't see 20°F in a typical year. February 2021 reached deep into the Southern Plains and the mid-South, and several of the counties in the table above hit their ten-year low on a single day in that month. The practical lesson is that a county's average year says little about the next big outbreak.</p>
+
+  <h2>Finding four: old housing and hard freezes overlap in the Midwest and the Northeast</h2>
+  <p>Older homes tend to have less insulation and older plumbing, and more exposed runs in exterior walls and unheated basements. The next table picks counties of at least 25,000 residents where at least 45% of homes were built before 1960 and the winter is hard.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>County</th><th>Homes built before 1960</th><th>Pipe-freeze nights a year</th><th>Coldest day in period</th></tr></thead>
+      <tbody>
+        {oldHomes.map((c) => (
+          <tr><td><a href={c.url}>{c.name}, {c.abbr}</a></td><td>{r(c.pre1960)}%</td><td>{r(c.pipeNights)}</td><td>{r(c.coldest)}°F</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>These are places where the housing stock and the climate combine, and where an older house with an uninsulated wall run is a normal thing to have. If you own one, <a href="/guides/frozen-pipe-burst-inside-wall/">a burst pipe inside a wall</a> is the failure to plan for.</p>
+
+  <h2>All 25 states, by pipe-freeze nights</h2>
+  <p>These are the averages for a typical resident of each state, weighted by population, with the state's coldest county and the share of homes built before 1960.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>State</th><th>Pipe-freeze nights a year</th><th>Freezing nights a year</th><th>Homes built before 1960</th><th>Coldest county (pipe-freeze nights)</th></tr></thead>
+      <tbody>
+        {states.map((s) => (
+          <tr><td><a href={`/${s.slug}/`}>{s.name}</a></td><td>{r(s.pipeRiskNights)}</td><td>{r(s.freezeNights)}</td><td>{r(s.pre1960)}%</td><td><a href={`/${s.slug}/counties/${s.coldest.slug}/`}>{s.coldest.name}</a> ({r(s.coldest.value)})</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>{top3[0].name}, {top3[1].name} and {top3[2].name} lead on this measure, and {bottom.name} is last, at about {r(bottom.pipeRiskNights)} nights a year for the typical resident. A low number isn't a reason to skip precautions. It's a reason to know what you'd do in a deep freeze, since you'll do it less often. The state-by-state figures, with a downloadable file, are on <a href="/water-damage-statistics/">water damage risk by state</a>.</p>
+
+  <h2>What to do with this</h2>
+  <ul>
+    <li><strong>Find your county</strong> from the state list above or the <a href="/#states">state pages</a>. Each county page shows the full monthly freeze chart, the age of local housing and how it compares with the rest of the state.</li>
+    <li><strong>If you're in a routine-freeze county,</strong> know where your pipes run in exterior walls, crawl spaces and attics, and if you have a seasonal or second home, decide between keeping it heated and draining it. See <a href="/guides/vacant-home-burst-pipe/">the plan for an empty house</a>.</li>
+    <li><strong>If you're in a rare-but-deep county,</strong> do the preparation once and write it down. Find the main shutoff and test the valve, learn which pipes sit in unheated spaces, and keep supplies for insulating them. When the forecast shows a hard freeze, open cabinet doors, let faucets drip and set the thermostat so it doesn't swing.</li>
+    <li><strong>Know the claim rules.</strong> Insurers expect you to keep heat on or drain the system. See <a href="/guides/does-insurance-cover-frozen-pipes/">frozen pipes and insurance</a>.</li>
+    <li><strong>If a pipe bursts,</strong> start with <a href="/guides/burst-pipe-what-to-do/">burst pipe: the first hour</a>.</li>
+  </ul>
+  <p>For context on what a loss costs, Triple-I's industry figures for 2020 to 2024 put water damage and freezing at roughly one claim for every 70 insured homes a year, with the average claim in the high teens of thousands of dollars. See <a href="/guides/burst-pipe-water-damage-cost/">what a burst pipe really costs</a>.</p>
+
+  <h2>Method and limits</h2>
+  <ul>
+    <li><strong>Weather:</strong> NOAA NCEI nClimGrid-Daily county averages for {period}. Counties are represented by a single area-averaged value for each day, which smooths local extremes. Station readings at an airport or farm will differ.</li>
+    <li><strong>Housing:</strong> Census Bureau American Community Survey, {DATA_META.acsRelease} ({DATA_META.acsYears}). Vacancy includes seasonal and second homes, rentals between tenants and homes for sale, and isn't a measure of abandonment.</li>
+    <li><strong>Which counties:</strong> those with a page on this site: at least 10,000 residents, plus a few smaller ones. State figures weight each county by population.</li>
+    <li><strong>Pipe-freeze threshold:</strong> 20°F is a convention. Pipes can freeze at higher temperatures in an uninsulated space with wind, and they may not freeze at lower ones in a heated house.</li>
+    <li><strong>Period:</strong> ten years is a short record. It doesn't include later winters, and the cold events listed will change when more years are added.</li>
+    <li><strong>This isn't insurance or claims data.</strong> It describes weather and housing, not losses.</li>
+  </ul>
+  <p>Using these figures? Please cite {`"`}Local Water &amp; Mold, Frozen pipe risk by county, localwatermold.com{`"`} with a link to this page. Spot an error? Tell us at the address on our <a href="/editorial-policy/">editorial policy</a> page and we'll correct it.</p>
+</Article>
