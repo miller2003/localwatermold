@@ -1,20 +1,16 @@
 ---
-import { S } from "../../lib/state";
-import Article from "../../layouts/Article.astro";
-import { pilotCounties } from "../../lib/data";
-import { p } from "../../lib/paths";
+import Article from "../../../src/layouts/Article.astro";
+import { STATE_STATS, topCounties, DATA_META } from "../../../src/lib/national";
 
-const rainy = pilotCounties()
-  .filter((c) => c.weather)
-  .sort((a, b) => b.weather!.heavyRainDays - a.weather!.heavyRainDays)
-  .slice(0, 8);
+const states = [...STATE_STATS].sort((a, b) => b.heavyRainDays - a.heavyRainDays);
+const counties = topCounties("heavyRainDays", 10);
 const M = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const peakMonth = (v: number[]) => M[v.indexOf(Math.max(...v))];
 ---
 <Article
   title="Basement flooding and sump pump failure: causes, cleanup and coverage"
-  seoTitle={`Flooded Basement in ${S.name}? Sump Pumps, Cleanup, Insurance`}
-  description={`Why ${S.name} basements take on water, how to check a failed sump pump, what to do first, and when a flooded basement is covered by insurance.`}
+  seoTitle="Flooded Basement? Sump Pump Failure, Cleanup and Insurance"
+  description="Why basements take on water, how to check a failed sump pump, what to do first, when a flooded basement is covered by insurance, and the counties with the most heavy-rain days."
   eyebrow="Guide · Basements"
   dek="A flooded basement can come from five different places, and each one is handled differently, by the crew and by your insurer. Start by figuring out which one it is."
   path="/guides/basement-flooding-sump-pump/"
@@ -30,10 +26,12 @@ const peakMonth = (v: number[]) => M[v.indexOf(Math.max(...v))];
     { q: "Why did my basement flood when it rained?", a: "Usually because the sump pump failed or couldn't keep up, the sewer or storm drains backed up, downspouts dumped water against the foundation, or saturated soil pushed groundwater through cracks and the wall-floor joint." },
     { q: "How often should a sump pump be replaced?", a: "Many sump pumps last around 7 to 10 years, depending on how often they run. Test yours each spring by pouring water into the pit, and replace it if it struggles, cycles constantly or is near the end of its life." },
     { q: "Is a flooded basement covered by insurance?", a: "If a pipe, water heater or appliance failed, usually yes. Sump pump and sewer backups are covered only with a water backup endorsement. Floodwater from outside needs a flood policy, and groundwater seepage is usually excluded." },
+    { q: "How soon does a flooded basement need to be dried?", a: "Start the same day. The EPA advises drying water-damaged materials within 24 to 48 hours to prevent mold, and basements are slow to dry because the air is cool and damp and the concrete holds moisture." },
   ]}
   related={[
-    { href: "/basement-waterproofing/", label: "Basement waterproofing" },
-    { href: `/guides/${S.slug}-water-damage-insurance-claim/`, label: `What ${S.name} policies cover` },
+    { href: "/guides/sewer-backup/", label: "If it's sewage coming up the drain" },
+    { href: "/guides/crawl-space-moisture/", label: "Crawl space water and mold" },
+    { href: "/guides/does-homeowners-insurance-cover-water-damage/", label: "What policies cover" },
     { href: "/guides/water-damage-categories/", label: "Is it clean or contaminated water?" },
     { href: "/guides/mold-after-water-damage/", label: "Preventing basement mold" },
   ]}
@@ -59,32 +57,43 @@ const peakMonth = (v: number[]) => M[v.indexOf(Math.max(...v))];
   <h2>First steps</h2>
   <ol class="steps">
     <li><strong>Don't wade in if the water could touch outlets or the panel.</strong> Call the electric utility to disconnect power first.</li>
-    <li><strong>If it's sewage, treat it as Category 3.</strong> Stop using drains and toilets, keep people and pets out, and let professionals handle porous materials.</li>
+    <li><strong>If it's sewage, treat it as Category 3.</strong> Stop using drains and toilets, keep people and pets out, and let professionals handle porous materials. See <a href="/guides/sewer-backup/">sewer backup</a>.</li>
     <li><strong>Check the sump pump.</strong> Look at the plug, the breaker or GFCI outlet, whether the float switch is stuck, and whether the discharge line outside is frozen or blocked.</li>
     <li><strong>Photograph the water level</strong> on walls, the sump pit, the drain and damaged belongings.</li>
     <li><strong>Get drying started the same day.</strong> Basements are slow to dry and quick to grow mold.</li>
     <li><strong>Have a furnace or water heater that sat in water checked</strong> before you relight it.</li>
   </ol>
 
-  <h2>When {S.name} basements flood</h2>
-  <p>Heavy rain days, an inch or more in 24 hours, are when sump pumps run hardest and storm sewers back up. In the counties we cover, these are the places that average the most of them:</p>
+  <h2>Where basements flood most</h2>
+  <p>Heavy rain days, an inch or more in 24 hours, are when sump pumps run hardest and storm sewers back up. This table ranks the {states.length} states we cover by heavy-rain days for a typical resident.</p>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>County</th><th>Days with 1"+ of rain per year</th><th>Wettest month</th><th>Average yearly precipitation</th></tr></thead>
+      <thead><tr><th>State</th><th>Days with 1 in. or more of rain per year</th><th>Average yearly precipitation</th></tr></thead>
       <tbody>
-        {rainy.map((c) => (
+        {states.map((s) => (
+          <tr><td><a href={`/${s.slug}/`}>{s.name}</a></td><td>{s.heavyRainDays.toFixed(1)}</td><td>{Math.round(s.annualPrecip)} in</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>The ten counties with a page that average the most:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>County</th><th>Days with 1 in. or more of rain per year</th><th>Wettest month for heavy rain</th><th>Average yearly precipitation</th></tr></thead>
+      <tbody>
+        {counties.map((c) => (
           <tr>
-            <td><a href={p(`/counties/${c.slug}/`)}>{c.name}</a></td>
-            <td>{c.weather!.heavyRainDays}</td>
-            <td>{peakMonth(c.weather!.monthlyHeavyRain)}</td>
-            <td>{c.weather!.annualPrecip} in</td>
+            <td><a href={`/${c.stateSlug}/counties/${c.slug}/`}>{c.name}, {c.abbr}</a></td>
+            <td>{c.value}</td>
+            <td>{peakMonth(c.weather.monthlyHeavyRain as unknown as number[])}</td>
+            <td>{c.weather.annualPrecip} in</td>
           </tr>
         ))}
       </tbody>
     </table>
   </div>
-  <p class="small faint">NOAA nClimGrid-Daily county averages, {rainy[0].weather!.period}.</p>
-  <p>Late winter and early spring add a second risk: snowmelt on frozen ground can't soak in, so it runs toward foundations.</p>
+  <p class="small faint">NOAA nClimGrid-Daily county averages, {DATA_META.weatherPeriod}. State figures are weighted by population.</p>
+  <p>Late winter and early spring add a second risk in colder states: snowmelt on frozen ground can't soak in, so it runs toward foundations.</p>
 
   <h2>Keeping it from happening again</h2>
   <ul>

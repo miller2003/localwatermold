@@ -31,6 +31,7 @@ import { STATE_SUMMARIES } from "../../../src/lib/national";
   related={[
     { href: "/guides/does-insurance-cover-burst-pipes/", label: "Does insurance cover a burst pipe?" },
     { href: "/guides/water-leaking-through-ceiling/", label: "Water leaking through the ceiling" },
+    { href: "/guides/ice-dams/", label: "Ice dams and ceiling leaks" },
     { href: "/guides/roof-leak/", label: "Roof leaking into the house" },
     { href: "/guides/does-homeowners-insurance-cover-water-damage/", label: "Does homeowners insurance cover water damage?" },
     { href: "/guides/water-damage-claim-words-adjusters-listen-for/", label: "What your adjuster is listening for" },
@@ -47,7 +48,7 @@ import { STATE_SUMMARIES } from "../../../src/lib/national";
 
   <h2>What an ice dam is, and why the roof isn't really the problem</h2>
   <p>An ice dam forms when snow on the roof melts from heat escaping through the attic, runs down to the cold eave, and refreezes there as a ridge of ice. Water that pools behind that ridge can back up under shingles, past the underlayment and into the house through the roof deck, the soffit or the top of the wall. It stains and then softens ceilings along exterior walls, wets insulation, and runs down inside the wall cavity.</p>
-  <p>The cause is almost always in the attic: not enough insulation, air leaking from the house into the attic, or poor ventilation. That matters for insurance because the cause of the loss is where an insurer starts. It's also why ice dams tend to come back to the same houses winter after winter. The physical story, and how to prevent it, is covered in each state's ice-dam guide. This one is about the claim.</p>
+  <p>The cause is almost always in the attic: not enough insulation, air leaking from the house into the attic, or poor ventilation. That matters for insurance because the cause of the loss is where an insurer starts. It's also why ice dams tend to come back to the same houses winter after winter. The physical story, safe removal and the attic fix are in <a href="/guides/ice-dams/">ice dams and ceiling leaks</a>. This guide is about the claim.</p>
 
   <h2>What's usually covered</h2>
   <ul>
@@ -131,7 +132,7 @@ import { STATE_SUMMARIES } from "../../../src/lib/national";
   <p>These are the repairs insurers don't pay for, and the ones that stop the loss from recurring. Keep proof of them. A house that had a documented fix is in a stronger position if a dam forms anyway.</p>
 
   <h2>Your state's rules</h2>
-  <p>Claim deadlines and unfair claim practice rules vary by state. State sections give each state's regulator and, for cold-climate states, an ice-dam guide with local data:
+  <p>Claim deadlines and unfair claim practice rules vary by state. Each state section lists its insurance regulator and county weather data:
     {STATE_SUMMARIES.map((s, i) => <>{i > 0 && ", "}<a href={`/${s.slug}/guides/`}>{s.name}</a></>)}.
   </p>
 </Article>

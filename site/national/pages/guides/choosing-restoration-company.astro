@@ -1,0 +1,89 @@
+---
+import Article from "../../../src/layouts/Article.astro";
+import { ALL_STATES, FTC_COOLING_OFF, FIND_AG } from "../../../src/lib/state";
+
+// States where we've checked the cancellation law and contractor licensing against the statute or agency site.
+const verified = ALL_STATES.filter((s) => s.verified && s.cancellation && s.contractors);
+const stateSources = verified.flatMap((s) => [
+  ...(s.consumerAgency ? [s.consumerAgency] : []),
+  { label: `${s.name} ${s.cancellation!.law}`, href: s.cancellation!.url },
+  ...(s.contractors!.link ? [s.contractors!.link] : []),
+]);
+const seen = new Set<string>();
+const sources = [FTC_COOLING_OFF, FIND_AG, { label: "IICRC: Find a certified technician", href: "https://iicrc.org/" }, ...stateSources].filter((x) => !seen.has(x.href) && seen.add(x.href));
+---
+<Article
+  title="How to choose a water damage restoration company"
+  seoTitle="Choosing a Restoration Company: Questions, Red Flags, Your Rights"
+  description="What to ask a restoration company before work starts, the paperwork to read, red flags, your right to cancel a contract signed at home, and contractor licensing rules."
+  eyebrow="Guide · Hiring"
+  dek="In an emergency you'll hire the first company that answers. That's fine, as long as you ask a few questions and read what you sign."
+  path="/guides/choosing-restoration-company/"
+  crumbs={[{ name: "Guides", href: "/guides/" }, { name: "Choosing a company", href: "/guides/choosing-restoration-company/" }]}
+  about={["Choosing a contractor", "Water damage restoration", "Consumer protection"]}
+  summary={[
+    "Ask whether technicians are IICRC certified, whether the company is insured, and whether it holds any license or registration your city, county or state requires.",
+    "Get a written scope and estimate before non-emergency work, and ask whether the company bills your insurer directly and what you'll owe.",
+    "Read anything you sign. A work authorization lets the company start; an assignment of benefits hands your claim payments to the contractor.",
+    "Red flags include a crew that shows up uninvited after a storm and pressures you to sign that day, a demand for full payment up front, and a refusal to give a written scope. Homeowners generally have a short window to cancel a contract signed at home.",
+  ]}
+  faq={[
+    { q: "What should I ask a water damage restoration company before they start?", a: "Ask whether the technicians are IICRC certified in water damage restoration, for proof of insurance, whether they take and share daily moisture readings, whether they bill your insurer directly and what you'll owe, and whether they only dry the structure or also rebuild." },
+    { q: "Can I cancel a restoration contract I signed at home?", a: "Often, for a short time. The FTC's Cooling-Off Rule generally gives you until midnight of the third business day to cancel a sale of $25 or more made at your home, and many states add their own rules. Emergency work is a common exception, and it usually requires a separate, dated statement in your own handwriting, so don't sign one under pressure." },
+    { q: "Do restoration companies need a license?", a: "It depends on the state, and often on the city or county. Some states license residential contractors or require registration above a dollar threshold; others leave it to local building departments. Ask for the license or registration your area requires, and check that the name matches the paperwork and the truck." },
+    { q: "Should I use the company my insurer recommends?", a: "You can, but you're generally free to choose your own. Preferred vendors can speed up approval, and your own company may serve you better in a dispute. Our guide on preferred vendors lists seven questions to ask either way." },
+  ]}
+  related={[
+    { href: "/guides/insurance-preferred-vendor-or-own-contractor/", label: "Insurer's preferred vendor or your own?" },
+    { href: "/guides/restoration-work-authorization-assignment-of-benefits/", label: "Work authorization or assignment of benefits" },
+    { href: "/guides/water-damage-restoration-cost/", label: "What it should cost" },
+    { href: "/how-it-works/", label: "How our referrals work" },
+  ]}
+  sources={sources}
+>
+  <h2>Five questions before they start</h2>
+  <ol class="steps">
+    <li><strong>Are your technicians IICRC certified in water damage restoration?</strong> The IICRC sets the industry's cleaning and restoration standards and certifies technicians.</li>
+    <li><strong>Can I see proof of insurance?</strong> At minimum, general liability and workers' compensation.</li>
+    <li><strong>Will you take and share daily moisture readings?</strong> Drying should be documented with meter readings, not judged by touch.</li>
+    <li><strong>Do you bill my insurer directly, and what will I owe?</strong> Get the answer in writing before the equipment goes in.</li>
+    <li><strong>Do you do the rebuild too, or only the drying?</strong> Many companies only mitigate. Know whether you'll need a second contractor.</li>
+  </ol>
+
+  <h2>Read the paperwork</h2>
+  <ul>
+    <li><strong>Work authorization:</strong> gives permission to start emergency work. Normal and expected.</li>
+    <li><strong>Assignment of benefits:</strong> transfers your right to be paid by your insurer to the company. It can make billing easier, but it also means the company deals with your insurer directly, and disputes can involve you. Read it carefully before you sign. <a href="/guides/restoration-work-authorization-assignment-of-benefits/">The full comparison</a> covers the clauses to watch.</li>
+    <li><strong>Direction to pay:</strong> tells your insurer to pay the company directly, without assigning the rest of your rights.</li>
+  </ul>
+
+  <h2>Red flags</h2>
+  <ul>
+    <li>A crew that shows up uninvited after a storm and pressures you to sign that day. See <a href="/guides/storm-chasers-deductible-offers-public-adjusters/">storm chasers and deductible offers</a>.</li>
+    <li>A demand for full payment up front.</li>
+    <li>A refusal to give a written scope or estimate.</li>
+    <li>No physical business address, or a name that doesn't match the paperwork or truck.</li>
+    <li>Tearing out large amounts of material before documenting moisture readings.</li>
+  </ul>
+
+  <h2>Your cancellation rights</h2>
+  <p>The FTC's Cooling-Off Rule generally gives you until midnight of the third business day to cancel a sale of $25 or more made at your home, and the seller must tell you about that right and give you cancellation forms. If you ask for emergency repairs, the right can be waived only with a separate, dated statement in your own handwriting describing the emergency, so don't sign one under pressure. State law may add more protection. If you think a contractor has acted unfairly, contact your state attorney general's consumer protection office (<a href={FIND_AG.href}>find yours at NAAG</a>).</p>
+
+  <h2>Licensing and registration</h2>
+  <p>Licensing rules for contractors vary by state, and often by trade and by city or county. Ask for proof of insurance and any license or registration your local building department requires, and check that the company name matches the paperwork and the truck.</p>
+
+  {verified.length > 0 && (
+    <>
+      <h2>Rules in the states we've checked</h2>
+      <p>We've checked cancellation law and contractor licensing against the statute or agency site for {verified.map((s) => s.name).join(", ").replace(/, ([^,]*)$/, " and $1")}. The other states we cover follow the general rules above until we've verified theirs.</p>
+      {verified.map((s) => (
+        <>
+          <h3>{s.name}</h3>
+          <p>{s.cancellation!.text}</p>
+          <p>{s.contractors!.text}</p>
+          <p><a href={`/${s.slug}/`}>Water damage help in {s.name}</a></p>
+        </>
+      ))}
+    </>
+  )}
+</Article>

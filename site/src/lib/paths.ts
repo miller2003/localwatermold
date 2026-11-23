@@ -7,7 +7,7 @@ import { NATIONAL_GUIDES, guidePath } from "./guides";
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 export const ROOT_PAGES = new Set([
   "/about/", "/how-it-works/", "/editorial-policy/", "/methodology/", "/data-sources/", "/privacy/", "/terms/",
-  "/glossary/", "/water-damage-statistics/",
+  "/glossary/", "/water-damage-statistics/", "/tools/cost-estimator/", "/tools/emergency-checklist/",
   ...NATIONAL_GUIDES.map((g) => guidePath(g.slug)),
 ]);
 export const p = (path: string) => (ROOT_PAGES.has(path) ? path : BASE + path);

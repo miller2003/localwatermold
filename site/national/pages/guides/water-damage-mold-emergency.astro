@@ -103,8 +103,17 @@ import { STATE_SUMMARIES } from "../../../src/lib/national";
   <h2>After a fire</h2>
   <p>Fire damage is almost always water damage too, from the hoses or sprinklers that put it out. Don't go back in until the fire department says the building is safe, and don't turn utilities back on yourself. Don't wipe soot off walls or upholstery, which smears it deeper, and photograph everything before anything is thrown out. The same drying clock applies: wet materials need to start drying within 24 to 48 hours.</p>
 
-  <h2>Steps for your state</h2>
-  <p>Each state section has a first-hour guide with that state's insurance regulator and claim rules, plus county pages with local housing and weather data:
-    {STATE_SUMMARIES.map((s, i) => <>{i > 0 && ", "}<a href={`/${s.slug}/guides/water-damage-first-hour/`}>{s.name}</a></>)}.
+  <h2>What not to do after water damage</h2>
+  <ul>
+    <li>Don't switch the main breaker on or off while standing in water.</li>
+    <li>Don't use a heat gun or torch on a frozen or leaking pipe.</li>
+    <li>Don't start tearing out drywall or flooring before you've photographed it and talked to your insurer.</li>
+    <li>Don't sign an assignment of benefits or a contract you haven't read. Ask what you're agreeing to and what it costs. <a href="/guides/restoration-work-authorization-assignment-of-benefits/">Work authorization or assignment of benefits?</a></li>
+  </ul>
+
+  <h2>Specific situations and your state</h2>
+  <p>If you know what failed, go straight to that guide: <a href="/guides/roof-leak/">roof leak</a>, <a href="/guides/appliance-leaks/">washer, dishwasher or toilet</a>, <a href="/guides/water-heater-leaking/">water heater</a>, <a href="/guides/basement-flooding-sump-pump/">flooded basement</a> or <a href="/guides/sewer-backup/">sewer backup</a>. For a printable version of these steps, use the <a href="/tools/emergency-checklist/">emergency checklist</a>.</p>
+  <p>Each state section has county pages with local housing and weather data and first steps for that county, plus a frozen-pipe guide with county freeze risk:
+    {STATE_SUMMARIES.map((s, i) => <>{i > 0 && ", "}<a href={`/${s.slug}/`}>{s.name}</a></>)}.
   </p>
 </Article>

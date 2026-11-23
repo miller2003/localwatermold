@@ -1,8 +1,7 @@
 ---
-import { S } from "../../lib/state";
-import Base from "../../layouts/Base.astro";
-import Icon from "../../components/Icon.astro";
-import { SITE, PHONES, formatPhone } from "../../config";
+import Base from "../../../src/layouts/Base.astro";
+import Icon from "../../../src/components/Icon.astro";
+import { SITE, PHONES, formatPhone } from "../../../src/config";
 
 const sections = [
   { h: "Safety first", items: ["Water near outlets or the panel? Stay out. Call the electric utility.", "Gas smell? Leave and call 911 from outside.", "Sagging ceiling? Keep everyone out from under it.", "Sewage or floodwater? Gloves, boots, and keep kids and pets away."] },
@@ -13,8 +12,8 @@ const sections = [
 ];
 ---
 <Base
-  title={`Water Damage Emergency Checklist for ${S.name} (Printable)`}
-  description={`A printable one-page checklist for ${S.name} homes: burst pipe, flooded basement or sewage backup. Safety, shutoff, photos, who to call, drying.`}
+  title="Water Damage Emergency Checklist (Printable, One Page)"
+  description="A printable one-page checklist for a burst pipe, flooded basement or sewage backup: safety, shutoff, photos, who to call and drying. Print it and keep it by the water heater."
   crumbs={[{ name: "Emergency checklist", href: "/tools/emergency-checklist/" }]}
 >
   <section class="wrap sheet">

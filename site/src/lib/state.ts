@@ -213,3 +213,11 @@ export const contractorsText = () =>
 export const sewerProgramsText = () =>
   S.sewerPrograms ??
   "Ask your city's sewer or public works department whether it has a backup or backwater valve program before you pay for cleanup, and report the backup to them either way.";
+
+// Per-state guides exist only where we have verified state law (`verified: true`). Every other state
+// links to the national guide instead, so 22 near-identical "filing a claim in <state>" pages stay out
+// of the index. Returns a path to pass through p(): the state guide, or the national one (p() leaves
+// national guide paths at the root).
+export const claimGuideHref = () =>
+  S?.verified ? `/guides/${S.slug}-water-damage-insurance-claim/` : "/guides/does-homeowners-insurance-cover-water-damage/";
+export const claimGuideLabel = () => (S?.verified ? `${S.name} insurance claims` : "Does insurance cover water damage?");

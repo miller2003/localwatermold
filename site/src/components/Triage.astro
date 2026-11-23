@@ -3,6 +3,19 @@
 // the script turns them into a picker.
 import Icon from "./Icon.astro";
 import { p } from "../lib/paths";
+import { S } from "../lib/state";
+
+// Each scenario's "full guide" link goes to the page that answers that exact situation. County pages
+// carry this link, so these targets collect most of the site's internal links: don't point several
+// scenarios at one catch-all page.
+const GUIDE: Record<string, { href: string; label: string }> = {
+  pipe: { href: `/guides/frozen-pipes-${S.slug}/`, label: `Frozen and burst pipes in ${S.name}: full guide` },
+  basement: { href: "/guides/basement-flooding-sump-pump/", label: "Flooded basement and sump pump: full guide" },
+  sewage: { href: "/guides/sewer-backup/", label: "Sewer backup: cleanup and coverage" },
+  roof: { href: "/guides/roof-leak/", label: "Roof leak: full step-by-step guide" },
+  fire: { href: "/fire-smoke-damage/", label: `Fire and smoke damage in ${S.name}: first steps` },
+  mold: { href: "/guides/mold-after-water-damage/", label: "Mold after water damage: full guide" },
+};
 
 interface Props { place?: string; compact?: boolean; local?: Record<string, string> }
 const { place = "your home", compact = false, local = {} } = Astro.props;
@@ -86,7 +99,7 @@ const OPTIONS = [
       <ol class="steps" data-boilerplate>
         {(compact ? o.steps.slice(0, 3) : o.steps).map(([head, body]) => <li><strong>{head}</strong>{!compact && <span class="muted">{body}</span>}</li>)}
       </ol>
-      {compact && <p class="small more" data-boilerplate><a href={p(o.id === "fire" ? "/fire-smoke-damage/" : o.id === "mold" ? "/guides/mold-after-water-damage/" : "/guides/water-damage-first-hour/")}>Full step-by-step guide</a></p>}
+      {compact && <p class="small more" data-boilerplate><a href={p(GUIDE[o.id].href)}>{GUIDE[o.id].label}</a></p>}
     </section>
   ))}
 </div>

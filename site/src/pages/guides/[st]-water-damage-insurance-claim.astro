@@ -1,7 +1,9 @@
 ---
 import { S, claimsGeneric } from "../../lib/state";
+// Only for states whose claim rules we've verified (OH, PA, MI). The others link to the national
+// insurance guide instead, and scripts/county-redirects.mjs 301s their old URLs there.
 export function getStaticPaths() {
-  return [{ params: { st: S.slug } }];
+  return S.verified ? [{ params: { st: S.slug } }] : [];
 }
 import Article from "../../layouts/Article.astro";
 ---
@@ -29,7 +31,7 @@ import Article from "../../layouts/Article.astro";
   ]}
   related={[
     { href: "/guides/does-homeowners-insurance-cover-water-damage/", label: "What insurance covers, cause by cause" },
-    { href: "/guides/water-damage-first-hour/", label: "What to do in the first hour" },
+    { href: "/guides/water-damage-mold-emergency/", label: "What to do in the first hour" },
     { href: "/guides/basement-flooding-sump-pump/", label: "Basement flooding and sump pumps" },
     { href: "/tools/cost-estimator/", label: "Estimate the cost" },
   ]}

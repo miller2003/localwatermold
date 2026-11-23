@@ -1,5 +1,5 @@
 ---
-import { S, NATIONAL, ALL_STATES } from "../lib/state";
+import { S, NATIONAL, ALL_STATES, claimGuideHref, claimGuideLabel } from "../lib/state";
 import "../styles/global.css";
 import CallButton from "../components/CallButton.astro";
 import Logo from "../components/Logo.astro";
@@ -242,8 +242,8 @@ import Analytics from '../components/Analytics.astro';
             <div>
               <h2>Guides and tools</h2>
               <ul>
-                <li><a href={p("/guides/water-damage-first-hour/")}>The first hour</a></li>
-                <li><a href={p(`/guides/${S.slug}-water-damage-insurance-claim/`)}>{S.name} insurance claims</a></li>
+                <li><a href={p("/guides/water-damage-mold-emergency/")}>The first hour</a></li>
+                <li><a href={p(claimGuideHref())}>{claimGuideLabel()}</a></li>
                 <li><a href="/guides/does-homeowners-insurance-cover-water-damage/">Is it covered?</a></li>
                 <li><a href={p("/tools/cost-estimator/")}>Cost estimator</a></li>
                 <li><a href={p("/tools/emergency-checklist/")}>Printable checklist</a></li>

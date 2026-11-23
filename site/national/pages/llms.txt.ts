@@ -36,8 +36,8 @@ ${REFERENCE_PAGES.map((r) => `- [${r.title}](${u(r.path)}): ${r.note}`).join("\n
 - [State statistics as CSV](${u("/water-damage-statistics.csv")}): the state table in machine-readable form
 
 ## States
-Each state section has a page for every county (housing age, freeze, rain and humidity data, and local first steps), a county-by-county Water Damage Risk Index, an insurance claim guide with that state's claim-handling rules, frozen pipe and sewer backup guides, and service pages for water damage, mold, fire and smoke, and basement waterproofing.
-${STATE_SUMMARIES.map((s) => `- [${s.name}](${u(`/${s.slug}/`)}): ${s.countyPages} county pages. [Counties](${u(`/${s.slug}/counties/`)}), [risk index](${u(`/${s.slug}/${s.slug}-water-damage-risk/`)}), [insurance claims](${u(`/${s.slug}/guides/${s.slug}-water-damage-insurance-claim/`)}), [frozen pipes](${u(`/${s.slug}/guides/frozen-pipes-${s.slug}/`)})`).join("\n")}
+Each state section has a page for every county (housing age, freeze, rain and humidity data, and local first steps), a county-by-county Water Damage Risk Index, a frozen pipe guide with county freeze risk (plus an insurance claim guide with claim-handling rules for Ohio, Pennsylvania and Michigan), and service pages for water damage, mold, fire and smoke, and basement waterproofing.
+${STATE_SUMMARIES.map((s) => `- [${s.name}](${u(`/${s.slug}/`)}): ${s.countyPages} county pages. [Counties](${u(`/${s.slug}/counties/`)}), [risk index](${u(`/${s.slug}/${s.slug}-water-damage-risk/`)}), ${s.verified ? `[insurance claims](${u(`/${s.slug}/guides/${s.slug}-water-damage-insurance-claim/`)}), ` : ""}[frozen pipes](${u(`/${s.slug}/guides/frozen-pipes-${s.slug}/`)})`).join("\n")}
 
 ## About
 - [About ${SITE.brand} (${SITE.brandJoined})](${u("/about/")}): who we are, the name, and what we do and don't do

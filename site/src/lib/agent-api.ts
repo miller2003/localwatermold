@@ -38,7 +38,10 @@ export const stateRecords = (origin: string) => STATE_SUMMARIES.map((s) => ({
   url: `${origin}/${s.slug}/`,
   countiesUrl: `${origin}/${s.slug}/counties/`,
   riskIndexUrl: `${origin}/${s.slug}/${s.slug}-water-damage-risk/`,
-  insuranceClaimGuideUrl: `${origin}/${s.slug}/guides/${s.slug}-water-damage-insurance-claim/`,
+  // A state guide only where we've verified the state's claim rules; otherwise the national insurance guide.
+  insuranceClaimGuideUrl: s.verified
+    ? `${origin}/${s.slug}/guides/${s.slug}-water-damage-insurance-claim/`
+    : `${origin}${guidePath("does-homeowners-insurance-cover-water-damage")}`,
   api: `${origin}${API_BASE}/states/${s.slug}.json`,
   countyPages: s.countyPages,
   insuranceRegulator: { name: s.regulator.name, phone: s.regulator.phone ?? null, url: s.regulator.url },
@@ -78,17 +81,11 @@ export const guideRecords = (origin: string) => ({
   national: NATIONAL_GUIDES.map((g) => ({ slug: g.slug, title: g.title, summary: g.note, topic: g.group, url: `${origin}${guidePath(g.slug)}` })),
   reference: REFERENCE_PAGES.map((r) => ({ title: r.title, summary: r.note, url: `${origin}${r.path}` })),
   // Guides every state section has. Replace {state} with a state slug from /api/v1/states.json.
+  // Guides that read the same everywhere (first hour, sewer backup, basement flooding, mold, ice dams,
+  // choosing a company, the tools) are in `national`/`reference`. The state insurance claim guide exists only
+  // for verified states, so its URL is `insuranceClaimGuideUrl` on each state record.
   perState: [
-    { title: "The first hour after water damage", urlTemplate: `${origin}/{state}/guides/water-damage-first-hour/` },
-    { title: "Filing a water damage insurance claim in {State}", urlTemplate: `${origin}/{state}/guides/{state}-water-damage-insurance-claim/` },
     { title: "Preventing and thawing frozen pipes in {State}", urlTemplate: `${origin}/{state}/guides/frozen-pipes-{state}/` },
-    { title: "Sewer backup in {State}", urlTemplate: `${origin}/{state}/guides/sewer-backup-{state}/` },
-    { title: "Basement flooding and sump pumps", urlTemplate: `${origin}/{state}/guides/basement-flooding-sump-pump/` },
-    { title: "Mold after water damage", urlTemplate: `${origin}/{state}/guides/mold-after-water-damage/` },
-    { title: "Ice dams", urlTemplate: `${origin}/{state}/guides/ice-dams/` },
-    { title: "Choosing a restoration company", urlTemplate: `${origin}/{state}/guides/choosing-restoration-company/` },
-    { title: "Water damage cost estimator", urlTemplate: `${origin}/{state}/tools/cost-estimator/` },
-    { title: "Printable emergency checklist", urlTemplate: `${origin}/{state}/tools/emergency-checklist/` },
   ],
 });
 

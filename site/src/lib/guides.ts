@@ -7,10 +7,14 @@ export interface NationalGuide { slug: string; title: string; note: string; grou
 
 export const NATIONAL_GUIDES: NationalGuide[] = [
   { slug: "water-damage-mold-emergency", group: "emergency", title: "Water damage or mold emergency: what to do now", note: "The steps to take while you wait for help, and the ones to skip, like bleach." },
+  { slug: "sewer-backup", group: "emergency", title: "Sewer backup in your basement", note: "Safe cleanup, whose pipe failed, and what water backup coverage pays." },
+  { slug: "basement-flooding-sump-pump", group: "emergency", title: "Flooded basement and sump pump failure", note: "Five sources of basement water, how each is handled and insured, and where it floods most." },
   { slug: "roof-leak", group: "emergency", title: "Roof leaking into the house", note: "Catch the water, protect the ceiling, tarp safely and file the claim." },
   { slug: "appliance-leaks", group: "emergency", title: "Washer, dishwasher, fridge and toilet leaks", note: "Which valve to close, and the hoses that fail most." },
   { slug: "water-heater-leaking", group: "emergency", title: "Water heater leaking", note: "Shut it down, find the leak, repair or replace." },
   { slug: "call-insurance-or-restoration-company-first", group: "emergency", title: "Call insurance or a restoration company first?", note: "Why drying can't wait for the adjuster, and a same-day script for both calls." },
+  { slug: "mold-after-water-damage", group: "damage", title: "Mold after water damage", note: "The 24 to 48 hour window, what you can clean yourself, and the humid counties where it starts fastest." },
+  { slug: "ice-dams", group: "damage", title: "Ice dams and ceiling leaks", note: "Why they form, safe removal, the attic fix, and where freeze-thaw cycles are most frequent." },
   { slug: "small-leak-dry-it-yourself-or-call-a-pro", group: "damage", title: "Small leak: dry it yourself or call a pro?", note: "Five checks: water type, time wet, materials, size and hidden spread." },
   { slug: "mold-after-leak-safe-to-sleep", group: "damage", title: "Found mold after a leak: safe to sleep there?", note: "Who's most at risk, when to sleep elsewhere, and why testing is usually unnecessary." },
   { slug: "water-damage-categories", group: "damage", title: "Clean, gray or black water", note: "The three categories and four classes of water damage." },
@@ -20,6 +24,7 @@ export const NATIONAL_GUIDES: NationalGuide[] = [
   { slug: "crawl-space-moisture", group: "damage", title: "Crawl space water and mold", note: "Where the water comes from, and vapor barriers vs. encapsulation." },
   { slug: "does-homeowners-insurance-cover-water-damage", group: "money", title: "Does homeowners insurance cover water damage?", note: "Sudden vs. gradual, flood, sewer backup, and mold limits." },
   { slug: "water-damage-restoration-cost", group: "money", title: "What restoration costs", note: "2026 national ranges and what moves them." },
+  { slug: "choosing-restoration-company", group: "money", title: "Choosing a restoration company", note: "Questions, paperwork, red flags, and cancellation and licensing rules in the states we've verified." },
   { slug: "insurance-preferred-vendor-or-own-contractor", group: "money", title: "Insurer's preferred vendor or your own company?", note: "What preferred vendors are, the real trade-offs, and seven questions for either." },
   { slug: "restoration-work-authorization-assignment-of-benefits", group: "money", title: "Before you sign: work authorization or assignment of benefits?", note: "What each document does, the clauses to read, and your right to cancel." },
   { slug: "water-mitigation-bill-too-high", group: "money", title: "Mitigation bill too high, or insurance paid less?", note: "How to read the invoice, the drying logs to ask for, and how disputes get settled." },
@@ -54,4 +59,6 @@ export const REFERENCE_PAGES = [
   { path: "/guides/", title: "All guides", note: "Every water, mold and fire guide in one place." },
   { path: "/glossary/", title: "Restoration glossary", note: "Plain-English definitions of the terms adjusters and contractors use." },
   { path: "/water-damage-statistics/", title: "Water damage risk by state", note: "Housing age, freeze nights and heavy rain for every state we cover." },
+  { path: "/tools/cost-estimator/", title: "Water damage cost estimator", note: "A quick mitigation range for your square footage and water type." },
+  { path: "/tools/emergency-checklist/", title: "Printable emergency checklist", note: "One page to keep by the water heater." },
 ];

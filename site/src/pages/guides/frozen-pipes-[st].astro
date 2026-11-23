@@ -1,5 +1,5 @@
 ---
-import { S } from "../../lib/state";
+import { S, claimGuideHref } from "../../lib/state";
 export function getStaticPaths() {
   return [{ params: { st: S.slug } }];
 }
@@ -34,8 +34,8 @@ const low = ranked.at(-1)!;
     { q: "How do I know if a pipe is frozen?", a: "A faucet that produces only a trickle or nothing in freezing weather, frost on an exposed pipe, or a bulge in the pipe are the usual signs. If a pipe has visibly split, shut off the main before it thaws." },
   ]}
   related={[
-    { href: "/guides/water-damage-first-hour/", label: "A pipe burst. What now?" },
-    { href: `/guides/${S.slug}-water-damage-insurance-claim/`, label: "Is a frozen pipe covered?" },
+    { href: "/guides/water-damage-mold-emergency/", label: "A pipe burst. What now?" },
+    { href: claimGuideHref(), label: "Is a frozen pipe covered?" },
     { href: "/counties/", label: "Freeze data for your county" },
   ]}
   sources={[

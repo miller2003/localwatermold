@@ -22,11 +22,11 @@ const fallback = (slug: string) => countyBySlug(slug)!.adjacent.map((s) => count
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">{S.name} water damage, mold and fire</p>
-        <h1>Water in the house? Get the right help, fast.</h1>
+        <h1>Water in your {S.name} home? Get the right help, fast.</h1>
         <p class="lede">One call connects you with a restoration company that serves your county. While you wait, our county guides walk you through stopping the damage and protecting your claim.</p>
         <div class="cta-row">
           <CallButton placement="home-hero" />
-          <a class="btn btn-ghost" href={p("/guides/water-damage-first-hour/")}>What to do first</a>
+          <a class="btn btn-ghost" href={p("/guides/water-damage-mold-emergency/")}>What to do first</a>
         </div>
         <form class="finder" action={p("/counties/")} method="get" data-finder>
           <label for="county-select">Find your county</label>
@@ -95,9 +95,9 @@ const fallback = (slug: string) => countyBySlug(slug)!.adjacent.map((s) => count
       <p class="eyebrow">Guides</p>
       <h2>Know what to do before you need to</h2>
       <div class="grid grid-3">
-        <a class="card guide" href={p("/guides/water-damage-first-hour/")}><strong>The first hour after water damage</strong><span class="muted small">Safety, shutoff, photos, drying</span></a>
+        <a class="card guide" href={p("/guides/water-damage-mold-emergency/")}><strong>The first hour after water damage</strong><span class="muted small">Safety, shutoff, photos, drying</span></a>
         <a class="card guide" href={p(`/guides/frozen-pipes-${S.slug}/`)}><strong>Frozen pipes in {S.name}</strong><span class="muted small">Freeze risk by county and how to prevent it</span></a>
-        <a class="card guide" href={p(`/guides/${S.slug}-water-damage-insurance-claim/`)}><strong>{S.name} water damage claims</strong><span class="muted small">What's covered and your insurer's deadlines</span></a>
+        {S.verified && <a class="card guide" href={p(`/guides/${S.slug}-water-damage-insurance-claim/`)}><strong>{S.name} water damage claims</strong><span class="muted small">What's covered and your insurer's deadlines</span></a>}
         <a class="card guide" href={p("/guides/basement-flooding-sump-pump/")}><strong>Basement flooding</strong><span class="muted small">Sump pumps, backups and seepage</span></a>
         <a class="card guide" href={p("/guides/mold-after-water-damage/")}><strong>Mold after water damage</strong><span class="muted small">When DIY is fine and when it isn't</span></a>
         <a class="card guide" href={p("/guides/water-damage-restoration-cost/")}><strong>What restoration costs</strong><span class="muted small">2026 ranges and what drives them</span></a>

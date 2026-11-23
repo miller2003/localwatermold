@@ -1,39 +1,39 @@
 ---
-import { S, sewerProgramsText } from "../../lib/state";
-export function getStaticPaths() {
-  return [{ params: { st: S.slug } }];
-}
-import Article from "../../layouts/Article.astro";
+import Article from "../../../src/layouts/Article.astro";
 ---
 <Article
-  title={`Sewer backup in your basement: cleanup, responsibility and coverage in ${S.name}`}
-  seoTitle={`Sewer Backup in ${S.name}: Cleanup, Responsibility, Insurance`}
-  description={`Sewage coming up through a floor drain or toilet? Safe cleanup, how to tell a city sewer problem from your own line, and ${S.name} backup coverage.`}
+  title="Sewer backup in your basement: cleanup, responsibility and coverage"
+  seoTitle="Sewer Backup in Your Basement: Cleanup, Whose Pipe, Insurance"
+  description="Sewage coming up through a floor drain or toilet? Safe cleanup, how to tell a city sewer problem from your own line, and what water backup coverage pays."
   eyebrow="Guide · Sewage"
   dek="A sewer backup is a contamination problem first and a water problem second. Here's how to stay safe, figure out whose pipe failed, and what insurance usually does and doesn't pay."
-  path={`/guides/sewer-backup-${S.slug}/`}
-  crumbs={[{ name: "Guides", href: "/guides/" }, { name: "Sewer backup", href: `/guides/sewer-backup-${S.slug}/` }]}
+  path="/guides/sewer-backup/"
+  crumbs={[{ name: "Guides", href: "/guides/" }, { name: "Sewer backup", href: "/guides/sewer-backup/" }]}
   about={["Sewer backup", "Sewage cleanup", "Water backup insurance"]}
   summary={[
     "Stop using all water in the house, keep people and pets away, and stay out if water could reach outlets or the electrical panel. Sewage is Category 3 water and carries bacteria and viruses.",
     "Carpet, padding, upholstered furniture, and drywall and insulation that sewage reached are generally removed and discarded; hard surfaces are cleaned and disinfected.",
-    `Standard homeowners policies usually exclude sewer backups. Coverage comes from a water backup endorsement with its own limit. In many ${S.name} communities, the homeowner is responsible for the sewer lateral to the main.`,
+    "Standard homeowners policies usually exclude sewer backups. Coverage comes from a water backup endorsement with its own limit. In many communities the homeowner is responsible for the sewer lateral to the main.",
     "A backwater valve and a camera inspection of your sewer line are the main ways to prevent the next backup.",
+  ]}
+  faq={[
+    { q: "Who is responsible for a sewer backup, the city or me?", a: "It depends on where the blockage or break is. A blocked main in the street is the city's or sewer district's problem. A failed lateral, the pipe from your house to the main, is often the homeowner's, and in some places the owner is responsible all the way to the main. Call your sewer utility or public works department, and report the backup either way." },
+    { q: "Does homeowners insurance cover a sewer backup?", a: "Usually not on a standard policy. Coverage generally comes from a water backup or sewer backup endorsement, which has its own limit. Check that the limit would cover finished space and belongings in the basement." },
+    { q: "Can I clean up sewage myself?", a: "A small backup confined to a concrete floor may be manageable with gloves, boots, eye protection and disinfectant. Anything that reached finished space or porous materials is a job for a crew with protective equipment, because sewage is Category 3 water." },
+    { q: "How do I stop it from happening again?", a: "Have a plumber camera-inspect the lateral for roots, cracks and sags, ask about a backwater valve, keep grease and wipes out of drains, and find out whether your downspouts or sump discharge feed the sanitary sewer." },
   ]}
   related={[
     { href: "/guides/water-damage-categories/", label: "Why sewage is Category 3" },
-    { href: "/basement-waterproofing/", label: "Basement waterproofing" },
     { href: "/guides/basement-flooding-sump-pump/", label: "Other causes of basement water" },
-    { href: `/guides/${S.slug}-water-damage-insurance-claim/`, label: `${S.name} insurance claims` },
+    { href: "/guides/mold-after-water-damage/", label: "Mold after water damage" },
+    { href: "/guides/does-homeowners-insurance-cover-water-damage/", label: "What homeowners insurance covers" },
   ]}
   sources={[
     { label: "U.S. EPA: Mold cleanup in your home", href: "https://www.epa.gov/mold/mold-cleanup-your-home" },
     { label: "CDC: Clean up safely after a disaster", href: "https://www.cdc.gov/natural-disasters/safety/index.html" },
     { label: "IICRC: ANSI/IICRC S500 Standard for Professional Water Damage Restoration", href: "https://iicrc.org/s500/" },
-    ...(S.key === "oh" ? [
-      { label: "MSD of Greater Cincinnati: Sewer Backup Program", href: "https://msdgc.org/programs/sewer-backup-program/about-the-program" },
-      { label: "City of Columbus: Project Dry Basement", href: "https://www.columbus.gov/PDB/" },
-    ] : []),
+    { label: "MSD of Greater Cincinnati: Sewer Backup Program", href: "https://msdgc.org/programs/sewer-backup-program/about-the-program" },
+    { label: "City of Columbus: Project Dry Basement", href: "https://www.columbus.gov/PDB/" },
   ]}
 >
   <h2>Right now</h2>
@@ -46,12 +46,12 @@ import Article from "../../layouts/Article.astro";
   </ol>
 
   <h2>Is it the city's sewer or yours?</h2>
-  <p>The pipe that runs from your house to the public sewer main is called the lateral. In many {S.name} communities the property owner is responsible for the lateral, sometimes all the way to the main in the street. Rules differ by city, so call your sewer utility or public works department.</p>
+  <p>The pipe that runs from your house to the public sewer main is called the lateral. In many communities the property owner is responsible for the lateral, sometimes all the way to the main in the street. Rules differ by city, so call your sewer utility or public works department.</p>
   <ul>
     <li><strong>Signs it's the main:</strong> neighbors have backups too, it happened during heavy rain, or water rises in a basement floor drain even when you're not using water.</li>
     <li><strong>Signs it's your lateral:</strong> only your house is affected, drains have been slow for weeks, or it backs up when you run the washer or shower.</li>
   </ul>
-  <p>Older parts of many {S.name} cities have combined sewers that carry both storm water and sewage, which is why backups often follow downpours. {sewerProgramsText()}</p>
+  <p>Older parts of many cities have combined sewers that carry both storm water and sewage, which is why backups often follow downpours. Ask your city's sewer or public works department whether it has a backup or backwater valve program before you pay for cleanup. Some do. In Hamilton County, Ohio, the Metropolitan Sewer District of Greater Cincinnati's Sewer Backup Program investigates, cleans up and can reimburse qualifying damage, but you must report within 48 hours of discovery. Columbus's Project Dry Basement pays for an approved backflow device for eligible homes that have had backups.</p>
 
   <h2>Cleanup: what can be saved</h2>
   <p>Under the IICRC S500 standard, sewage is Category 3 water. In practice:</p>
@@ -63,7 +63,7 @@ import Article from "../../layouts/Article.astro";
   <p>Small backups confined to a concrete floor may be manageable with gloves, boots, eye protection, and disinfectant. Anything that reached finished space or porous materials is a job for a crew with protective equipment.</p>
 
   <h2>Insurance: the endorsement question</h2>
-  <p>Standard homeowners policies usually exclude water that backs up through sewers or drains. Coverage comes from an add-on, often called water backup or sewer backup coverage, with its own limit. If you have a finished basement, ask your agent whether your limit would cover replacing it. Flood policies treat backups differently again, generally covering them only when they're caused by a flood.</p>
+  <p>Standard homeowners policies usually exclude water that backs up through sewers or drains. Coverage comes from an add-on, often called water backup or sewer backup coverage, with its own limit. If you have a finished basement, ask your agent whether your limit would cover replacing it. Flood policies treat backups differently again, generally covering them only when they're caused by a flood. See <a href="/guides/does-homeowners-insurance-cover-water-damage/">what homeowners insurance covers</a>.</p>
 
   <h2>Preventing the next one</h2>
   <ul>

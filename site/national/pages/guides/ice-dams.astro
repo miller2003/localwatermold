@@ -1,18 +1,15 @@
 ---
-import { S } from "../../lib/state";
-import Article from "../../layouts/Article.astro";
-import { allCounties } from "../../lib/data";
-import { p } from "../../lib/paths";
+import Article from "../../../src/layouts/Article.astro";
+import { STATE_STATS, topCounties, DATA_META } from "../../../src/lib/national";
 
-const snowy = allCounties()
-  .filter((c) => c.weather)
-  .sort((a, b) => b.weather!.freezeThawDays - a.weather!.freezeThawDays)
-  .slice(0, 8);
+const states = [...STATE_STATS].sort((a, b) => b.freezeThawDays - a.freezeThawDays);
+const counties = topCounties("freezeThawDays", 10);
+const nearest = (n: number) => Math.round(n);
 ---
 <Article
   title="Ice dams: why they cause ceiling leaks and how to stop them"
-  seoTitle={`Ice Dams in ${S.name}: Ceiling Leaks, Safe Removal and Prevention`}
-  description={`How ice dams form on ${S.name} roofs, how to handle the water coming through your ceiling, safe ways to remove an ice dam, and the attic fixes that prevent them.`}
+  seoTitle="Ice Dams: Ceiling Leaks, Safe Removal and Prevention"
+  description="How ice dams form, what to do when meltwater comes through your ceiling, safe ways to remove an ice dam, the attic fixes that stop them, and where freeze-thaw cycles are most frequent."
   eyebrow="Guide · Winter"
   dek="A ridge of ice at the roof edge traps meltwater, which backs up under the shingles and comes through your ceiling. The real cause is usually in the attic."
   path="/guides/ice-dams/"
@@ -24,10 +21,17 @@ const snowy = allCounties()
     "Don't chip at the ice with a hammer or shovel, which damages shingles. Professionals use low-pressure steam.",
     "The long-term fix is in the attic: air sealing, insulation and ventilation that keep the roof deck cold.",
   ]}
+  faq={[
+    { q: "Does homeowners insurance cover ice dam damage?", a: "Many policies cover the interior water damage an ice dam causes, such as stained ceilings, wet insulation and damaged flooring, while excluding the cost of removing the ice itself or fixing the conditions that caused it. Read your policy and photograph everything before repairs." },
+    { q: "Should I use salt or a hammer to break up an ice dam?", a: "No. Chipping with a hammer or shovel damages shingles, and rock salt corrodes roofing, gutters and plants. A calcium chloride ice melter in a tube of old hosiery can cut a drainage channel, and large dams are best handled by a roofer or restoration company using low-pressure steam." },
+    { q: "Why do I get ice dams when my neighbor doesn't?", a: "Ice dams come from heat loss through the roof, not just from snow. A house with air leaks into the attic, thin insulation or ducts running through the attic has a warmer roof deck than a tighter house next door under the same snow." },
+    { q: "How do I know if I already have an ice dam problem?", a: "Warning signs are icicles and thick ice at the eaves, bare patches in the snow high on the roof where heat escapes, water stains on ceilings near exterior walls, and frost or damp insulation on the underside of the roof deck in the attic." },
+  ]}
   related={[
-    { href: `/guides/frozen-pipes-${S.slug}/`, label: `Frozen pipes in ${S.name}` },
+    { href: "/guides/does-homeowners-insurance-cover-water-damage/", label: "Is ice dam damage covered?" },
+    { href: "/guides/roof-leak/", label: "Roof leaking into the house" },
     { href: "/guides/mold-after-water-damage/", label: "Mold in attics and walls" },
-    { href: `/guides/${S.slug}-water-damage-insurance-claim/`, label: "Is ice dam damage covered?" },
+    { href: "/water-damage-statistics/", label: "Freeze risk by state" },
   ]}
   sources={[
     { label: "U.S. Department of Energy: Air sealing your home", href: "https://www.energy.gov/energysaver/air-sealing-your-home" },
@@ -44,7 +48,7 @@ const snowy = allCounties()
     <li><strong>Watch for sagging drywall.</strong> Keep people out from under a bulging ceiling.</li>
     <li><strong>Cut power to light fixtures</strong> where water is coming through, at the breaker, from a dry spot.</li>
     <li><strong>Photograph the ceiling, the roof edge and the icicles</strong> from the ground.</li>
-    <li><strong>Get the attic and wall cavities dried.</strong> Wet insulation loses its value and can hold water against wood for weeks.</li>
+    <li><strong>Get the attic and wall cavities dried.</strong> Wet insulation loses its value and can hold water against wood for weeks. Mold can start within 24 to 48 hours of getting wet.</li>
   </ol>
 
   <h2>Removing an ice dam safely</h2>
@@ -64,20 +68,31 @@ const snowy = allCounties()
     <li>When the roof is replaced, ask about an ice and water shield membrane along the eaves.</li>
   </ul>
 
-  <h2>Where in {S.name} ice dams are most likely</h2>
-  <p>Ice dams form when snow on a roof melts by day and refreezes at the eaves at night. These counties average the most freeze-thaw days, below 32°F overnight and above it by afternoon:</p>
+  <h2>Where freeze-thaw cycles are most frequent</h2>
+  <p>An ice dam builds when snow melts by day and refreezes at the eaves at night, so the number of days that cross 32°F matters as much as the cold itself. This table ranks the {states.length} states we cover by the number of freeze-thaw days a typical resident sees in a year. Our weather data has temperature and precipitation but not snowfall, so it shows how often the cycle happens, not how much snow is on the roof. Lake-effect snow belts get far more snow than inland areas with similar temperatures.</p>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>County</th><th>Freeze-thaw days per year</th><th>Days that never get above freezing</th></tr></thead>
+      <thead><tr><th>State</th><th>Freeze-thaw days per year</th><th>Pipe-freeze nights per year</th></tr></thead>
       <tbody>
-        {snowy.map((c) => (
-          <tr><td>{c.pilot ? <a href={p(`/counties/${c.slug}/`)}>{c.name}</a> : c.name}</td><td>{c.weather!.freezeThawDays}</td><td>{c.weather!.iceDays}</td></tr>
+        {states.map((s) => (
+          <tr><td><a href={`/${s.slug}/`}>{s.name}</a></td><td>{nearest(s.freezeThawDays)}</td><td>{nearest(s.pipeRiskNights)}</td></tr>
         ))}
       </tbody>
     </table>
   </div>
-  <p class="small faint">NOAA nClimGrid-Daily county averages, {snowy[0].weather!.period}. Lake-effect snow belts get far more snow than inland areas with similar temperatures.</p>
+  <p>The ten counties with a page that average the most freeze-thaw days:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>County</th><th>Freeze-thaw days per year</th><th>Days that never get above freezing</th></tr></thead>
+      <tbody>
+        {counties.map((c) => (
+          <tr><td><a href={`/${c.stateSlug}/counties/${c.slug}/`}>{c.name}, {c.abbr}</a></td><td>{c.value}</td><td>{c.weather.iceDays}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="small faint">NOAA nClimGrid-Daily county averages, {DATA_META.weatherPeriod}. State figures are weighted by population, so they describe the county a typical resident lives in.</p>
 
   <h2>Insurance</h2>
-  <p>Many homeowners policies cover the interior water damage an ice dam causes, while excluding the cost of removing the ice itself or fixing the conditions that caused it. Check your policy and photograph everything before repairs.</p>
+  <p>Many homeowners policies cover the interior water damage an ice dam causes, while excluding the cost of removing the ice itself or fixing the conditions that caused it. Check your policy, photograph everything before repairs, and see <a href="/guides/does-homeowners-insurance-cover-water-damage/">what homeowners insurance covers</a>.</p>
 </Article>

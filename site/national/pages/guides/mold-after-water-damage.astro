@@ -1,0 +1,95 @@
+---
+import Article from "../../../src/layouts/Article.astro";
+import { STATE_STATS, topCounties, DATA_META } from "../../../src/lib/national";
+
+const states = [...STATE_STATS].sort((a, b) => b.muggyNights - a.muggyNights);
+const counties = topCounties("muggyNights", 10);
+const M = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const wettest = (r: number[]) => M[r.indexOf(Math.max(...r))];
+---
+<Article
+  title="Mold after water damage: how fast it grows and when to call a pro"
+  seoTitle="Mold After Water Damage: How Fast It Grows, When to Call a Pro"
+  description="How fast mold follows a leak, what homeowners can clean under EPA guidance, when to call a remediation company, and which counties have the muggiest summers."
+  eyebrow="Guide · Mold"
+  dek="Mold needs three things: moisture, something to eat, and time. After a leak you control two of them. Here's how to keep it from taking hold."
+  path="/guides/mold-after-water-damage/"
+  crumbs={[{ name: "Guides", href: "/guides/" }, { name: "Mold after water damage", href: "/guides/mold-after-water-damage/" }]}
+  about={["Mold", "Mold prevention", "Water damage"]}
+  summary={[
+    "Mold can start growing on wet materials within 24 to 48 hours, which is why the EPA advises drying water-damaged materials within that window.",
+    "The EPA's guidance suggests homeowners can usually clean mold covering less than about 10 square feet themselves, after fixing the moisture source.",
+    "Call a remediation company for larger areas, hidden mold inside walls or ducts, mold after sewage or floodwater, or if anyone in the home has asthma or a weakened immune system.",
+    "Keep indoor humidity below 60%, ideally 30% to 50%, to keep mold from coming back.",
+  ]}
+  faq={[
+    { q: "How long does it take for mold to grow after a leak?", a: "Mold can begin growing on wet materials within 24 to 48 hours. That's why the EPA advises drying water-damaged areas and items within that window. Wall cavities and the back of drywall can stay wet long after the surface feels dry." },
+    { q: "Can I clean mold myself?", a: "The EPA's rule of thumb is that a patch smaller than about 10 square feet, roughly 3 by 3 feet, can usually be cleaned by the homeowner on hard surfaces, once the moisture source is fixed. Wear an N-95 respirator, gloves and goggles, and throw away porous materials that stay moldy." },
+    { q: "Do I need a mold test?", a: "Usually not if you can see or smell mold. The EPA notes that sampling generally isn't needed to decide on cleanup, because there are no federal limits to compare results to. Testing can help when you suspect hidden growth or need to confirm a remediation job is finished." },
+    { q: "Does bleach kill mold?", a: "The EPA doesn't recommend bleach as a routine step. On porous materials like drywall and wood it doesn't reach the roots, and dead mold can still cause allergic reactions. Removing damaged material, cleaning and drying matter more." },
+  ]}
+  related={[
+    { href: "/guides/black-mold/", label: "Black mold and health" },
+    { href: "/guides/mold-after-leak-safe-to-sleep/", label: "Found mold: safe to sleep there?" },
+    { href: "/guides/mold-testing-and-remediation-conflicts-of-interest/", label: "Mold testing and remediation" },
+    { href: "/guides/water-damage-mold-emergency/", label: "What to do right after a leak" },
+    { href: "/guides/basement-flooding-sump-pump/", label: "Basement water" },
+  ]}
+  sources={[
+    { label: "U.S. EPA: A Brief Guide to Mold, Moisture and Your Home", href: "https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home" },
+    { label: "U.S. EPA: Mold cleanup in your home", href: "https://www.epa.gov/mold/mold-cleanup-your-home" },
+    { label: "CDC: Mold", href: "https://www.cdc.gov/mold-health/" },
+  ]}
+>
+  <h2>The 24 to 48 hour window</h2>
+  <p>The EPA's guidance is to dry water-damaged areas and items within 24 to 48 hours to prevent mold growth. Drywall paper, carpet backing, ceiling tiles and wood framing are all food for mold, and a wall cavity can stay wet long after the surface feels dry. That's why restoration crews measure moisture inside materials rather than going by touch.</p>
+
+  <h2>Can you clean it yourself?</h2>
+  <p>The EPA's rule of thumb: if the moldy area is less than about 10 square feet, roughly a 3 by 3 foot patch, you can usually handle it yourself on hard surfaces.</p>
+  <ul>
+    <li>Fix the water problem first, or it will come back.</li>
+    <li>Wear an N-95 respirator, gloves and goggles.</li>
+    <li>Scrub hard surfaces with detergent and water, then dry them completely.</li>
+    <li>Porous materials like ceiling tiles, carpet and drywall that stay moldy may need to be thrown away.</li>
+    <li>Don't paint or caulk over mold.</li>
+  </ul>
+
+  <h2>When to call a professional</h2>
+  <ul>
+    <li>The affected area is larger than about 10 square feet.</li>
+    <li>The water was contaminated, such as sewage or floodwater.</li>
+    <li>You suspect mold inside walls, under floors or in the HVAC system.</li>
+    <li>Anyone in the home has asthma, allergies, a respiratory condition or a weakened immune system.</li>
+    <li>The smell keeps coming back after cleanup.</li>
+  </ul>
+  <p>Professional remediation typically sets up containment with plastic sheeting and negative air pressure, removes and bags contaminated materials, HEPA-vacuums and cleans surfaces, and dries the structure. Look for technicians certified by the IICRC in applied microbial remediation, and read <a href="/guides/mold-testing-and-remediation-conflicts-of-interest/">why the company that tests shouldn't be the one that removes</a>.</p>
+
+  <h2>Do you need a mold test?</h2>
+  <p>Usually not, if you can see or smell it. The EPA notes that sampling generally isn't needed to decide on cleanup, since there are no federal limits for mold to compare results to. Testing can help when you suspect hidden growth or need to confirm the job is done.</p>
+
+  <h2>Where mold starts fastest: humid summers</h2>
+  <p>The EPA recommends keeping indoor humidity below 60%, ideally between 30% and 50%. Basements run cooler and damper than the rest of the house, and nights that stay at 65°F or warmer are a good sign of muggy air that keeps wet materials from drying on their own. This table ranks the {states.length} states we cover by muggy nights for a typical resident.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>State</th><th>Nights at 65°F or warmer per year</th><th>Heavy-rain days (1 in. or more) per year</th></tr></thead>
+      <tbody>
+        {states.map((s) => (
+          <tr><td><a href={`/${s.slug}/`}>{s.name}</a></td><td>{Math.round(s.muggyNights)}</td><td>{s.heavyRainDays.toFixed(1)}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>The ten counties with a page that average the most muggy nights:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>County</th><th>Nights at 65°F or warmer per year</th><th>Wettest month</th></tr></thead>
+      <tbody>
+        {counties.map((c) => (
+          <tr><td><a href={`/${c.stateSlug}/counties/${c.slug}/`}>{c.name}, {c.abbr}</a></td><td>{c.value}</td><td>{wettest(c.weather.monthlyRain as unknown as number[])}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="small faint">NOAA nClimGrid-Daily county averages, {DATA_META.weatherPeriod}. State figures are weighted by population.</p>
+  <p>A dehumidifier with a hose to a drain or sump does more to prevent basement mold than most cleaning products.</p>
+</Article>

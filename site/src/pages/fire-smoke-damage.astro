@@ -1,5 +1,5 @@
 ---
-import { S } from "../lib/state";
+import { S, claimGuideHref } from "../lib/state";
 import Service from "../layouts/Service.astro";
 ---
 <Service
@@ -18,7 +18,7 @@ import Service from "../layouts/Service.astro";
     ["Odor removal and rebuild", "Treat lingering odor, seal surfaces that hold it, then repair or rebuild damaged areas."],
   ]}
   guides={[
-    { href: `/guides/${S.slug}-water-damage-insurance-claim/`, label: "Working with your insurer", note: `${S.name} claim deadlines apply to fire too` },
+    { href: claimGuideHref(), label: "Working with your insurer", note: S.verified ? `${S.name} claim deadlines apply to fire too` : "What homeowners policies cover, and what they don't" },
     { href: "/guides/water-damage-restoration-cost/", label: "What fire restoration costs", note: "National 2026 ranges" },
     { href: "/tools/emergency-checklist/", label: "Printable checklist", note: "For the first day after" },
   ]}

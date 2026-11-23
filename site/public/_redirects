@@ -468,3 +468,12 @@
 /:state/guides/water-damage-categories/ /guides/water-damage-categories/ 301
 /:state/guides/water-heater-leaking/ /guides/water-heater-leaking/ 301
 /:state/guides/water-damage-restoration-cost/ /guides/water-damage-restoration-cost/ 301
+
+# These state guides and tools read the same in every state, so they moved to one national copy.
+/:state/guides/water-damage-first-hour/ /guides/water-damage-mold-emergency/ 301
+/:state/guides/basement-flooding-sump-pump/ /guides/basement-flooding-sump-pump/ 301
+/:state/guides/mold-after-water-damage/ /guides/mold-after-water-damage/ 301
+/:state/guides/ice-dams/ /guides/ice-dams/ 301
+/:state/guides/choosing-restoration-company/ /guides/choosing-restoration-company/ 301
+/:state/tools/cost-estimator/ /tools/cost-estimator/ 301
+/:state/tools/emergency-checklist/ /tools/emergency-checklist/ 301

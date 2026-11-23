@@ -84,3 +84,16 @@ export const STATE_STATS: StateStats[] = STATE_SUMMARIES.map((s) => {
     wettest: top(pages.length ? pages : wx, "heavyRainDays"),
   };
 });
+
+// Counties that have a page, ranked across every state by one weather figure. For the national guides'
+// "where it happens most" tables; each row links to the county page.
+export interface RankedCounty { name: string; slug: string; state: string; stateSlug: string; abbr: string; value: number; weather: Record<string, number> }
+export function topCounties(key: string, n = 10): RankedCounty[] {
+  return ALL_STATES.flatMap((s) =>
+    countiesOf(s.key)
+      .filter((c) => c.pilot && c.weather && typeof c.weather[key] === "number")
+      .map((c) => ({ name: c.name, slug: c.slug, state: s.name, stateSlug: s.slug, abbr: s.abbr, value: c.weather![key], weather: c.weather! })),
+  )
+    .sort((a, b) => b.value - a.value || a.name.localeCompare(b.name))
+    .slice(0, n);
+}

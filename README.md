@@ -14,6 +14,13 @@ static-assets Worker (`localwatermold`).
 - `/<state-slug>/`: one section per state, e.g. `/ohio/`, `/ohio/counties/wayne-county/`,
   `/ohio/guides/frozen-pipes-ohio/`, `/ohio/ohio-water-damage-risk/`, `/ohio/sitemap.xml`.
 
+Guides and tools that read the same in every state live once at the root (`site/national/pages/guides/`, `tools/`).
+A state section only has a guide where it has state data (frozen pipes, with county freeze risk) or verified state law
+(the insurance claim guide, only where `verified: true` in `state.ts`; `claimGuideHref()` links to the national guide elsewhere).
+Don't re-add a per-state copy of a national guide: the build's similarity check can't see that 25 pages differ only by state name.
+Old state URLs are 301'd in `public/_redirects` (generated blocks come from `scripts/county-redirects.mjs`), and `check-links.mjs`
+fails the build if a redirected URL still builds a page or points at a missing one.
+
 Each section is its own Astro build: `SITE_STATE=us` builds the root pages from `site/national/`,
 and a state key (`oh`, `pa`, …) builds that state's pages from `site/src/` with base `/<state-slug>/`.
 `scripts/build.mjs` builds them all and merges the output into `site/dist/site`.
@@ -118,7 +125,7 @@ to `LINES`, set `MODE` to `"live"`, and have `privacy` and `terms` reviewed.
 
 ## Data notes
 - U.S. government APIs weren't reachable from the build machine, so Census data comes via Census Reporter
-  and FEMA disaster declarations aren't used yet.
+  and FEMA data (flood claims, disaster declarations) is deliberately not used.
 - Weather is NOAA nClimGrid-Daily county averages (public domain). It has temperature and precipitation
   only, so snowfall and humidity are replaced by freeze-thaw days and muggy nights (lows of 65°F+).
 - `fetch_weather.py` (Open-Meteo) is deprecated: its free endpoint is non-commercial only.

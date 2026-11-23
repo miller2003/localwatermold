@@ -1,5 +1,5 @@
 ---
-import { S, an } from "../../lib/state";
+import { S, an, claimGuideHref } from "../../lib/state";
 import Base from "../../layouts/Base.astro";
 import CallButton from "../../components/CallButton.astro";
 import Triage from "../../components/Triage.astro";
@@ -212,7 +212,7 @@ const schema = [
           ))}
         </ul>
         <div class="grid" style="margin-top:24px">
-          <a class="card link-card" data-boilerplate href={p(`/guides/${S.slug}-water-damage-insurance-claim/`)}><Icon name="file" /><span><strong>Filing {an(S.name)} {S.name} insurance claim</strong><span class="muted small">What insurers must do, and by when</span></span></a>
+          <a class="card link-card" data-boilerplate href={p(claimGuideHref())}><Icon name="file" /><span><strong>{S.verified ? <>Filing {an(S.name)} {S.name} insurance claim</> : "Does insurance cover water damage?"}</strong><span class="muted small">{S.verified ? "What insurers must do, and by when" : "Sudden vs. gradual, flood, backups and mold"}</span></span></a>
           <a class="card link-card" data-boilerplate href={p("/tools/cost-estimator/")}><Icon name="dollar" /><span><strong>Estimate the cost</strong><span class="muted small">Typical ranges by water category</span></span></a>
         </div>
       </div>

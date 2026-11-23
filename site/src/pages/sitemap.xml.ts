@@ -7,12 +7,10 @@ import { p } from "../lib/paths";
 // State pages only. National guides (lib/guides.ts) are listed once, in the root sitemap.
 const STATIC = [
   "/", "/counties/", "/water-damage/", "/mold-remediation/", "/fire-smoke-damage/",
-  "/guides/", "/guides/water-damage-first-hour/", `/guides/${S.slug}-water-damage-insurance-claim/`,
-  `/guides/frozen-pipes-${S.slug}/`, "/guides/basement-flooding-sump-pump/", "/guides/mold-after-water-damage/",
-  `/guides/sewer-backup-${S.slug}/`, "/guides/ice-dams/", "/guides/choosing-restoration-company/",
-  "/basement-waterproofing/",
+  "/guides/", `/guides/frozen-pipes-${S.slug}/`, "/basement-waterproofing/",
   `/${S.slug}-water-damage-risk/`,
-  "/tools/cost-estimator/", "/tools/emergency-checklist/",
+  // State claim guides exist only where we've verified the state's rules (see claimGuideHref in lib/state.ts).
+  ...(S.verified ? [`/guides/${S.slug}-water-damage-insurance-claim/`] : []),
 ];
 
 export const GET: APIRoute = ({ site }) => {

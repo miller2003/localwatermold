@@ -1,5 +1,5 @@
 ---
-import { S } from "../lib/state";
+import { S, claimGuideHref, claimGuideLabel } from "../lib/state";
 import Service from "../layouts/Service.astro";
 import Triage from "../components/Triage.astro";
 ---
@@ -19,9 +19,9 @@ import Triage from "../components/Triage.astro";
     ["Cleaning and repair", "Clean and treat affected areas, remove materials that can't be saved, then rebuild drywall, trim and flooring."],
   ]}
   guides={[
-    { href: "/guides/water-damage-first-hour/", label: "The first hour", note: "Safety, shutoff, photos and drying" },
+    { href: "/guides/water-damage-mold-emergency/", label: "The first hour", note: "Safety, shutoff, photos and drying" },
     { href: "/guides/water-damage-categories/", label: "Clean, gray or black water", note: "Why the category changes the job" },
-    { href: `/guides/${S.slug}-water-damage-insurance-claim/`, label: `${S.name} insurance claims`, note: "Coverage and your insurer's deadlines" },
+    { href: claimGuideHref(), label: claimGuideLabel(), note: S.verified ? "Coverage and your insurer's deadlines" : "Sudden vs. gradual, flood, backups and mold" },
   ]}
   faq={[
     { q: "What should I do first after water damage?", a: "Make it safe (stay out of water near electricity, and leave if you smell gas), stop the water at the fixture valve or the main shutoff, photograph everything before cleanup, then call your insurer and a restoration company. Drying should start within 24 to 48 hours to prevent mold." },

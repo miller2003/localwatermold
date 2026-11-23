@@ -96,9 +96,9 @@ import { STATE_SUMMARIES } from "../../../src/lib/national";
   </ol>
 
   <h2>Your state's rules</h2>
-  <p>Each state sets its own deadlines for how fast insurers must acknowledge, investigate and pay claims, and runs a consumer help line for complaints. Our state guides cover those rules and your state insurance regulator:</p>
+  <p>Each state sets its own deadlines for how fast insurers must acknowledge, investigate and pay claims, and runs a consumer help line for complaints. Find yours in the <a href="https://content.naic.org/state-insurance-departments">NAIC directory of state insurance departments</a>. We've checked the claim-handling rules against the statute or regulation for these states and written them up:</p>
   <ul class="state-links">
-    {STATE_SUMMARIES.map((s) => <li><a href={`/${s.slug}/guides/${s.slug}-water-damage-insurance-claim/`}>{s.name} water damage claims</a></li>)}
+    {STATE_SUMMARIES.filter((s) => s.verified).map((s) => <li><a href={`/${s.slug}/guides/${s.slug}-water-damage-insurance-claim/`}>{s.name} water damage claims</a></li>)}
   </ul>
 </Article>
 
