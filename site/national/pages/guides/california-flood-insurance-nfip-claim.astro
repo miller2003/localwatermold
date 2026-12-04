@@ -1,0 +1,135 @@
+---
+import Article from "../../../src/layouts/Article.astro";
+import CaStormStatus from "../../../src/components/CaStormStatus.astro";
+---
+<Article
+  title="Filing a flood insurance claim in Los Angeles or Ventura County after the December 2026 storm"
+  seoTitle="NFIP Flood Insurance Claim After the 2026 California Storm"
+  description="A step-by-step NFIP flood claim guide for Southern California homeowners: what counts as a flood, mudflow versus landslide, the 60-day proof of loss, what the policy won't pay, Increased Cost of Compliance and appeals."
+  eyebrow="Guide · California storms 2026–27"
+  dek="Only a small share of California homes carry flood insurance, and most people who have it have never filed a claim. A National Flood Insurance Program claim runs on federal rules, with a sworn proof of loss due 60 days after the flood, a strict line between mudflow and landslide, and no money for a hotel. Here is how to get it right the first time."
+  path="/guides/california-flood-insurance-nfip-claim/"
+  crumbs={[{ name: "Guides", href: "/guides/" }, { name: "California flood insurance claim", href: "/guides/california-flood-insurance-nfip-claim/" }]}
+  about={["National Flood Insurance Program", "Flood insurance claims", "Mudflow", "Proof of loss", "Los Angeles County", "Ventura County"]}
+  published="2026-12-04"
+  reviewed="2026-12-04"
+  summary={[
+    "<strong>Mudflow is covered; landslide isn't.</strong> The Standard Flood Insurance Policy defines a flood to include mudflow, \"a river of liquid and flowing mud on the surfaces of normally dry land areas,\" and excludes \"other earth movements, such as landslide, slope failure.\" How the mud moved decides the claim.",
+    "<strong>The sworn proof of loss is due within 60 days after the loss</strong>, and it's your responsibility even if the adjuster doesn't help you complete it. FEMA can extend the deadline after large events, but don't count on it.",
+    "<strong>NFIP flood policies don't pay additional living expenses or loss of use.</strong> Contents are paid at actual cash value (replacement cost minus depreciation), and building damage at replacement cost only for a principal residence insured to at least 80 percent of its replacement cost.",
+    "<strong>The policy pays up to $1,000 for sandbags, pumps and other loss-avoidance supplies</strong> and up to $1,000 to move property out of harm's way, plus up to $30,000 of Increased Cost of Compliance if your building is declared substantially damaged.",
+    "<strong>If the claim is denied, you can appeal to FEMA within 60 days of the denial letter</strong>, and any lawsuit must be filed in federal court within one year of the written denial.",
+  ]}
+  faq={[
+    { q: "Does flood insurance cover mudslides in California?", a: "It covers mudflow but not landslide. The NFIP policy includes mudflow in its definition of a flood, describing it as a river of liquid and flowing mud on normally dry land, as when earth is carried by a current of water. Landslides, slope failure and a saturated soil mass moving down a slope are excluded as earth movement. After a storm like December 2026, the evidence of how the mud moved, flowing with water or sliding as a mass, is often the center of the claim." },
+    { q: "How long do I have to file an NFIP proof of loss?", a: "Within 60 days after the loss. The proof of loss is a signed, sworn statement of the amount you're claiming, with supporting documents. You're responsible for it even if your adjuster prepares a draft or doesn't help. FEMA sometimes extends the deadline after very large events; check with your flood insurer rather than assuming an extension." },
+    { q: "Does flood insurance pay for a hotel if I can't live in my house?", a: "No. The NFIP's Standard Flood Insurance Policy specifically doesn't pay for loss of use or additional living expenses while the building is repaired or can't be occupied. Some private flood policies do include living expenses, so check if yours is private. Homeowners policies pay living expenses only for covered losses, and flood is excluded from them." },
+    { q: "Is there a waiting period for new flood insurance in California?", a: "Generally yes: a new NFIP policy usually takes effect 30 days after purchase, with limited exceptions such as a policy bought in connection with a mortgage closing. A post-wildfire exception covers certain flooding from burned federal land, but only for policies bought within 60 days after the fire was contained, so it doesn't help with a policy bought now. With more storms forecast this El Niño season, buying now protects you from storms 30 days out." },
+    { q: "What is Increased Cost of Compliance coverage?", a: "It's an additional NFIP benefit of up to $30,000 that helps pay to bring a building into compliance with local floodplain rules, by elevating, relocating, demolishing or floodproofing it, when the local building department declares it substantially damaged, meaning repairs will cost 50 percent or more of its pre-damage market value. It's adjusted separately from the main flood claim." },
+  ]}
+  related={[
+    { href: "/guides/california-homeowners-insurance-storm-flood-mudslide/", label: "What homeowners insurance covers" },
+    { href: "/guides/california-storm-flooding-mud-first-48-hours/", label: "The first 48 hours" },
+    { href: "/guides/california-storm-fema-individual-assistance/", label: "FEMA and the state grant" },
+    { href: "/guides/california-storm-damage-no-flood-insurance-money/", label: "No flood insurance: other money" },
+    { href: "/guides/contents-pack-out-and-cleaning/", label: "Your belongings and the inventory" },
+  ]}
+  sources={[
+    { label: "44 CFR Part 61, Appendix A(1): Standard Flood Insurance Policy, Dwelling Form", href: "https://www.law.cornell.edu/cfr/text/44/appendix-A(1)_to_part_61" },
+    { label: "Los Angeles County Public Works: Understanding mudflow and the NFIP", href: "https://pw.lacounty.gov/wmd/nfip/documents/Understanding%20Mudflow%20and%20the%20NFIP.pdf" },
+    { label: "FEMA: Increased Cost of Compliance coverage", href: "https://www.fema.gov/floodplain-management/financial-help/increased-cost-compliance" },
+    { label: "FEMA: Flood insurance forms for policyholders, including the claim appeal form", href: "https://www.fema.gov/flood-insurance/find-form/policyholders" },
+    { label: "FloodSmart (National Flood Insurance Program)", href: "https://www.floodsmart.gov/" },
+    { label: "California Department of Insurance: flood facts", href: "https://www.insurance.ca.gov/01-consumers/140-catastrophes/FloodFacts.cfm" },
+    { label: "Insurance Journal: California has the largest flood coverage gap in the US (April 2026)", href: "https://amp.insurancejournal.com/news/west/2026/04/14/865725.htm" },
+  ]}
+>
+  <CaStormStatus />
+
+  <h2>Who this guide is for</h2>
+  <p>Flood coverage is rare in California. Estimates published in 2026 put it at somewhere around 1.4 to 2 percent of the state's homes, and most of those policies are written through the National Flood Insurance Program (NFIP), the federal program run by FEMA and sold and serviced by private insurers. If you're not sure whether you have it, check three places: your mortgage statement or escrow analysis (lenders require flood insurance in high-risk zones and often pay it from escrow), your insurance agent, and your email for a policy from an insurer you don't use for anything else.</p>
+  <p>If you have a <strong>private flood policy</strong> rather than an NFIP one, the overall process below is similar, but the coverage, deadlines and appeal rights come from your policy, not federal regulations. Some private policies pay living expenses and have higher limits. Read yours.</p>
+  <p>If you don't have flood insurance at all, the guides on <a href="/guides/california-homeowners-insurance-storm-flood-mudslide/">what homeowners insurance covers</a> and <a href="/guides/california-storm-damage-no-flood-insurance-money/">other sources of money</a> are the right place to start.</p>
+
+  <h2>First: does your damage count as a "flood"?</h2>
+  <p>The Standard Flood Insurance Policy (SFIP) pays for direct physical loss by flood, and its definition is narrower than everyday usage. A flood is "a general and temporary condition of partial or complete inundation of two or more acres of normally dry land area or of two or more properties (at least one of which is your property)" from:</p>
+  <ul>
+    <li>overflow of inland or tidal waters,</li>
+    <li>unusual and rapid accumulation or runoff of surface waters from any source, or</li>
+    <li>mudflow.</li>
+  </ul>
+  <p>Two practical points follow. First, water that affected only your property, such as runoff from a neighbor's yard into your lower level, may not meet the "two acres or two properties" test. Photograph neighboring properties and the street, and note which neighbors also had water. Second, roof leaks and wind-driven rain aren't flood; those go to your homeowners insurer.</p>
+
+  <h3>Mudflow versus landslide: the line that matters most in Southern California</h3>
+  <p>The SFIP defines mudflow as "a river of liquid and flowing mud on the surfaces of normally dry land areas, as when earth is carried by a current of water." It then says: "Other earth movements, such as landslide, slope failure, or a saturated soil mass moving by liquidity down a slope, are not mudflows." And separately, the policy doesn't cover loss "caused directly by earth movement even if the earth movement is caused by flood."</p>
+  <p>So the claim turns on how the material moved. Mud and debris carried by flowing water down a street, wash or canyon toward your house is mudflow and is covered. A hillside that failed and slid against the house is earth movement and isn't, even though it happened in the same storm. Many events in burn areas involve both, and adjusters, engineers and policyholders often disagree about which one did the damage. The evidence that helps:</p>
+  <ul>
+    <li>Video or photos showing water carrying mud, from you, neighbors, news coverage or doorbell cameras.</li>
+    <li>Where the material came from: a channel, street or canyon (flow) versus the slope directly above your lot (slide).</li>
+    <li>Fine-grained mud deposits, waterlines and debris lines on walls, which indicate flowing water.</li>
+    <li>Official descriptions of the event in your area, for example debris-flow reports from Los Angeles County Public Works or the National Weather Service.</li>
+    <li>An engineer's or geologist's written opinion if the insurer says the loss was a landslide.</li>
+  </ul>
+  <p>Los Angeles County Public Works notes that the SFIP's mudflow coverage is for the insured building and, if you bought it, its contents, and that "covered property does not include the yard."</p>
+
+  <h2>The claim, step by step</h2>
+  <ol class="steps">
+    <li><strong>Report the loss to your flood insurer right away.</strong> Your policy is serviced by the insurance company named on your declarations page, which may not be your homeowners company. Have your policy number, address, a phone number and an email ready. Ask when an adjuster is expected.</li>
+    <li><strong>Document before cleanup.</strong> Photograph every room, the outside of the house and the street. Measure and photograph the waterline in each room with a tape measure in the shot. Flood adjusters scope from that line.</li>
+    <li><strong>Prevent further damage, and keep receipts.</strong> The policy pays up to <strong>$1,000</strong> for loss-avoidance measures such as sandbags, fill, pumps, plastic sheeting and lumber, plus labor, when flooding threatens your building or an evacuation order is in place. It pays up to another <strong>$1,000</strong> to move insured property to safety, and covers that property at the new location for 45 consecutive days.</li>
+    <li><strong>Start cleanup and drying.</strong> This isn't optional. The SFIP excludes "water, moisture, mildew, or mold damage" that results primarily from conditions within your control, including "failure to inspect and maintain the property after a flood recedes." Get water and wet materials out and drying underway, and keep the drying records. See <a href="/guides/california-storm-flooding-mud-first-48-hours/">the first 48 hours</a>.</li>
+    <li><strong>Keep removed materials until they're documented.</strong> Carpet, pad, drywall and damaged contents can be moved outside, but photograph and list them, keep samples, and let the adjuster see them or confirm photos are enough.</li>
+    <li><strong>Meet the adjuster</strong> with your photos, measurements, receipts and a room-by-room contents list. Ask for a copy of the adjuster's report and estimate.</li>
+    <li><strong>File the signed proof of loss within 60 days after the loss.</strong> See the next section.</li>
+    <li><strong>Payment.</strong> Separate deductibles apply to building and contents. If you have a mortgage, building payments are usually made out to you and your lender together.</li>
+  </ol>
+
+  <h2>The 60-day proof of loss</h2>
+  <p>The proof of loss is a sworn statement of the amount you're claiming. Under the SFIP, you must send it "within 60 days after the loss," signed and sworn, with:</p>
+  <ul>
+    <li>the date and time of loss and a brief explanation of how it happened,</li>
+    <li>your interest in the property and anyone else's (such as your mortgage lender),</li>
+    <li>other insurance that may cover the loss,</li>
+    <li>specifications of damaged buildings and detailed repair estimates,</li>
+    <li>an inventory of damaged personal property.</li>
+  </ul>
+  <p>Three things people get wrong. The deadline runs from the date of the flood, not from when the adjuster visits. It applies even if the adjuster doesn't help you complete the form. And if the first proof of loss is too low, for example because hidden damage appears when walls are opened, you can send an amended or supplemental claim; ask your insurer how, and do it in writing. FEMA sometimes extends the 60-day deadline after very large events. Ask your insurer whether an extension applies to this storm, and get the answer in writing, rather than assuming.</p>
+
+  <h2>What the NFIP policy pays, and what it doesn't</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Item</th><th>How the NFIP dwelling policy treats it</th></tr></thead>
+      <tbody>
+        <tr><td>Building (Coverage A)</td><td>Up to the limit on your declarations page; the program's maximum for a single-family home is $250,000. Replacement cost if it's your principal residence and insured to at least 80 percent of replacement cost (or the program maximum); otherwise actual cash value.</td></tr>
+        <tr><td>Contents (Coverage B)</td><td>Only if you bought contents coverage; the program's maximum for a home is $100,000. Paid at actual cash value: replacement cost minus depreciation.</td></tr>
+        <tr><td>Debris removal</td><td>Covered, within the building and contents limits.</td></tr>
+        <tr><td>Loss avoidance</td><td>Up to $1,000 for sandbags, supplies and labor; up to $1,000 to move property to safety.</td></tr>
+        <tr><td>Increased Cost of Compliance</td><td>Up to $30,000 if the building is declared substantially damaged.</td></tr>
+        <tr><td>Living expenses, hotels, loss of use</td><td>Not covered.</td></tr>
+        <tr><td>The yard, landscaping and outdoor property</td><td>Generally not covered.</td></tr>
+        <tr><td>Basements and areas below an elevated building's floor</td><td>Limited to a list of essential items, such as furnaces, water heaters, electrical panels, central air conditioning, foundations and cleanup, plus washers, dryers and food freezers on the contents side.</td></tr>
+        <tr><td>Mold from failure to dry the property after the flood</td><td>Excluded.</td></tr>
+        <tr><td>Vehicles</td><td>Not covered; they go to your auto policy's comprehensive coverage.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The basement limits matter less in Southern California than elsewhere, since few homes here have true basements (the policy defines a basement as an area with its floor below ground level on all sides). They do matter for elevated homes in mapped flood zones and for some hillside lower levels. Ask your adjuster which areas of your house the limits apply to.</p>
+
+  <h2>Substantial damage and Increased Cost of Compliance</h2>
+  <p>If repairs will cost 50 percent or more of your building's pre-damage market value, the local building department can declare it <strong>substantially damaged</strong>. In a mapped high-risk flood zone, that usually means you can't simply rebuild as before; the building has to be brought into compliance with local floodplain rules, often by elevating it.</p>
+  <p>That's what Increased Cost of Compliance (ICC) is for. It pays up to $30,000 toward elevation, relocation, demolition or floodproofing, in addition to the building claim. FEMA says ICC can advance up to half of the eligible benefit or up to $15,000 once the insurer has your signed contract for the work, the permit and a signed ICC proof of loss. Two pieces of advice: ask the building department early whether a substantial damage determination is likely, because it changes the whole repair plan, and make sure your ICC claim is opened alongside the flood claim.</p>
+
+  <h2>If you have both flood and homeowners insurance</h2>
+  <p>Many storm losses involve both: wind damage to the roof that let rain in, plus water that flowed in at ground level. Those are two claims, with two adjusters, under two policies. Each adjuster will try to attribute damage to the other policy where it's unclear. Help them by documenting each path separately, and ask each insurer for its written scope so nothing falls between them. The <a href="/guides/california-homeowners-insurance-storm-flood-mudslide/">coverage guide</a> covers how California's homeowners policies treat each path.</p>
+
+  <h2>If the claim is denied or underpaid</h2>
+  <ul>
+    <li><strong>Ask for the reasons in writing,</strong> with the policy provisions relied on and the adjuster's and any engineer's reports.</li>
+    <li><strong>Appeal to FEMA</strong> within 60 days of the date of the denial letter, using FEMA's claim appeal form (Form 206-FY-21-115) and your supporting evidence.</li>
+    <li><strong>Or sue,</strong> in the United States District Court for the district where the property is (the Central District of California for Los Angeles and Ventura counties), within one year after the date of the written denial of all or part of the claim. An appeal doesn't necessarily stop that clock, so track both dates and talk to a lawyer before the year runs.</li>
+    <li><strong>The California Department of Insurance</strong> can help with questions about the private insurer servicing your policy at 1-800-927-4357, though NFIP coverage itself is governed by federal rules.</li>
+  </ul>
+
+  <h2>If you don't have flood insurance yet</h2>
+  <p>More storms are forecast this El Niño season. A new NFIP policy generally doesn't take effect until 30 days after purchase, with narrow exceptions such as a policy bought with a mortgage closing. A post-wildfire exception covers flooding on private land from burned federal land, but only for policies bought within 60 days after the fire was contained, so it doesn't help with a policy bought now. Coverage bought this week protects you from storms in January and later. You don't need to be in a mapped high-risk zone to buy it, and NFIP premiums are now priced on each home's own flood risk rather than on the zone alone, so get a quote rather than assuming.</p>
+</Article>

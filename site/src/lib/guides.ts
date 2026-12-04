@@ -2,10 +2,16 @@
 // section links to that one copy. That keeps 25 near-identical pages out of the index.
 // The national /guides/ index, state guide indexes, sitemaps and llms.txt all read this list.
 
-export type GuideGroup = "emergency" | "damage" | "money" | "insider" | "research";
+export type GuideGroup = "california" | "emergency" | "damage" | "money" | "insider" | "research";
 export interface NationalGuide { slug: string; title: string; note: string; group: GuideGroup }
 
 export const NATIONAL_GUIDES: NationalGuide[] = [
+  { slug: "california-storm-flooding-mud-first-48-hours", group: "california", title: "California storm: floodwater or mud in your home", note: "Re-entry safety, evidence for the claim, what comes out and the 48-hour drying deadline." },
+  { slug: "california-homeowners-insurance-storm-flood-mudslide", group: "california", title: "Does California insurance cover this storm?", note: "Rain, flood, mudslides, the FAIR Plan and DIC, efficient proximate cause and your claim deadlines." },
+  { slug: "california-flood-insurance-nfip-claim", group: "california", title: "Filing a flood insurance claim in California", note: "Mudflow vs. landslide, the 60-day proof of loss, what NFIP won't pay and how to appeal." },
+  { slug: "california-storm-fema-individual-assistance", group: "california", title: "FEMA help after the California storm", note: "When it opens, 2026–27 amounts, California's supplemental grant, denials and appeals." },
+  { slug: "california-storm-damage-no-flood-insurance-money", group: "california", title: "No flood insurance: where the money can come from", note: "Property tax deferral and reassessment, state and federal tax deductions, SBA loans and Prop 19." },
+  { slug: "california-storm-repair-contractors-price-gouging-law", group: "california", title: "Hiring help after the California storm", note: "Price-gouging limits, CSLB licenses, down payments and the seven-day right to cancel." },
   { slug: "water-damage-mold-emergency", group: "emergency", title: "Water damage or mold emergency: what to do now", note: "The steps to take while you wait for help, and the ones to skip, like bleach." },
   { slug: "sewer-backup", group: "emergency", title: "Sewer backup in your basement", note: "Safe cleanup, whose pipe failed, and what water backup coverage pays." },
   { slug: "basement-flooding-sump-pump", group: "emergency", title: "Flooded basement and sump pump failure", note: "Five sources of basement water, how each is handled and insured, and where it floods most." },

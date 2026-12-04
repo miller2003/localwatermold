@@ -1,0 +1,157 @@
+---
+import Article from "../../../src/layouts/Article.astro";
+import CaStormStatus from "../../../src/components/CaStormStatus.astro";
+---
+<Article
+  title="Will FEMA help after the December 2026 California storm? Eligibility, amounts, California's extra grant and appeals"
+  seoTitle="FEMA Help After the December 2026 California Storm"
+  description="When FEMA individual assistance opens for Los Angeles and Ventura County storm damage, what it pays in 2026–27, California's State Supplemental Grant Program, why applications are denied and how to appeal."
+  eyebrow="Guide · California storms 2026–27"
+  dek="FEMA money for households doesn't start with a storm. It starts with a presidential major disaster declaration that names your county for Individual Assistance. As of December 4, Los Angeles and Ventura counties have a state emergency proclamation but no federal declaration. Here is what to do while that's decided, what FEMA can pay if it comes, the extra California grant most people have never heard of, and how to win an appeal."
+  path="/guides/california-storm-fema-individual-assistance/"
+  crumbs={[{ name: "Guides", href: "/guides/" }, { name: "FEMA help after the California storm", href: "/guides/california-storm-fema-individual-assistance/" }]}
+  about={["FEMA Individual Assistance", "Individuals and Households Program", "State Supplemental Grant Program", "Disaster declarations", "Los Angeles County", "Ventura County"]}
+  published="2026-12-04"
+  reviewed="2026-12-04"
+  summary={[
+    "<strong>FEMA assistance for households requires a presidential declaration that includes Individual Assistance for your county.</strong> As of December 4, 2026, Los Angeles and Ventura counties have a state of emergency proclaimed by the Governor on December 2, but no federal major disaster declaration.",
+    "<strong>For disasters declared on or after October 1, 2026, FEMA's maximum is $46,400 for housing assistance and a separate $46,400 for other needs</strong>, per FEMA's Federal Register notice. Serious Needs Assistance, a fast payment for essentials, is $820. Most households receive far less than the maximum.",
+    "<strong>FEMA doesn't pay for what insurance covers.</strong> File your insurance claims first and give FEMA the settlement or denial letter. FEMA assistance is meant to make a home safe and livable, not to restore it to its pre-storm condition.",
+    "<strong>California adds its own layer:</strong> households that receive the maximum FEMA grant are referred automatically to the State Supplemental Grant Program, run by the California Department of Social Services, for up to $10,000 more. There's no separate application.",
+    "<strong>You can appeal any FEMA decision within 60 days of the date on the letter.</strong> A signed appeal letter is no longer required; upload the documents that fix the problem at DisasterAssistance.gov or bring them to a Disaster Recovery Center.",
+  ]}
+  faq={[
+    { q: "Can I apply for FEMA assistance for the December 2026 California storm?", a: "Not until there is a presidential major disaster declaration that includes Individual Assistance for your county. As of December 4, 2026, Los Angeles and Ventura counties are under a state of emergency proclaimed by Governor Newsom on December 2, which unlocks state help and state legal protections but not FEMA payments to households. If a declaration is approved, you'll be able to apply at DisasterAssistance.gov, through the FEMA app or by calling 1-800-621-3362." },
+    { q: "How much money can FEMA give a household in 2026?", a: "For emergencies and major disasters declared on or after October 1, 2026, the maximum Individuals and Households Program award is $46,400 for housing assistance and $46,400 for other needs assistance, according to FEMA's Federal Register notice. Serious Needs Assistance is $820. These are caps; awards are based on verified, uninsured, disaster-caused needs, and most households receive much less." },
+    { q: "Does FEMA pay if I have insurance?", a: "FEMA can't pay for losses your insurance covers. It can help with needs insurance doesn't cover, such as uninsured items or losses your insurer denied. File your insurance claims first and send FEMA the settlement or denial letter. If your insurer later pays for something FEMA already paid for, you'll have to repay FEMA." },
+    { q: "What is the California State Supplemental Grant Program?", a: "It's a state program, administered by the California Department of Social Services, that can provide up to $10,000 more to households that have received the maximum FEMA Individuals and Households Program award in a declared disaster. FEMA transmits eligible applications to the state automatically; there's no separate application. Typical grants are smaller than the maximum." },
+    { q: "How do I appeal a FEMA denial?", a: "Read the letter to see exactly why you were found ineligible, then submit the missing or corrected documents within 60 days of the date on the letter. You can upload them in the Upload Center at DisasterAssistance.gov, take them to a Disaster Recovery Center, mail them to FEMA's National Processing Service Center, or fax them to 800-827-8112. Put your application number and disaster number on every page. FEMA usually decides within 30 days, though it can take up to 90." },
+    { q: "Do I need to apply for an SBA loan before FEMA will help?", a: "Not anymore for many kinds of help. Under FEMA's 2024 changes, you no longer have to apply for a Small Business Administration loan before being considered for certain types of assistance, and you can apply for an SBA loan at the same time as FEMA assistance. An SBA disaster loan can still be worth applying for, since it covers repairs FEMA grants won't." },
+  ]}
+  related={[
+    { href: "/guides/california-storm-damage-no-flood-insurance-money/", label: "No flood insurance: other money" },
+    { href: "/guides/california-homeowners-insurance-storm-flood-mudslide/", label: "What homeowners insurance covers" },
+    { href: "/guides/california-flood-insurance-nfip-claim/", label: "Filing a flood insurance claim" },
+    { href: "/guides/california-storm-flooding-mud-first-48-hours/", label: "The first 48 hours" },
+    { href: "/guides/storm-chasers-deductible-offers-public-adjusters/", label: "Storm chasers and disaster fraud" },
+  ]}
+  sources={[
+    { label: "Federal Register: Notice of Maximum Amount of Assistance under the Individuals and Households Program (FR Doc. 2026-22693)", href: "https://www.federalregister.gov/d/2026-22693" },
+    { label: "Federal Register: Notice of Award Amount Adjustment for Serious Needs Assistance (FR Doc. 2026-22692)", href: "https://www.federalregister.gov/d/2026-22692" },
+    { label: "FEMA: Individuals and Households Program", href: "https://www.fema.gov/assistance/individual/program" },
+    { label: "FEMA: Reforming Individual Assistance (2024 changes)", href: "https://www.fema.gov/assistance/individual/2024-reform" },
+    { label: "FEMA: How to appeal", href: "https://www.fema.gov/assistance/individual/after-applying/appeals" },
+    { label: "FEMA: Verifying home ownership or occupancy", href: "https://www.fema.gov/assistance/individual/after-applying/verifying-home-ownership-occupancy" },
+    { label: "California Department of Social Services: disaster assistance for individuals and families (State Supplemental Grant Program)", href: "https://cdss.ca.gov/inforesources/disaster-services-branch/disaster-grant-assistance" },
+    { label: "Legislative Analyst's Office: State Supplemental Grant Program maximum and typical grants", href: "https://lao.ca.gov/Publications/Report/3917" },
+    { label: "GV Wire: Newsom declares emergency in Los Angeles and Ventura counties after storm", href: "https://gvwire.com/2026/12/02/newsom-declares-emergency-in-los-angeles-and-ventura-counties-after-storm/" },
+    { label: "Cal OES: open state of emergency proclamations", href: "https://www.caloes.ca.gov/?p=835" },
+    { label: "FEMA: Disaster fraud", href: "https://www.fema.gov/assistance/individual/disaster-fraud" },
+  ]}
+>
+  <CaStormStatus />
+
+  <h2>State emergency versus federal disaster: what each one unlocks</h2>
+  <p>News coverage often says "emergency declared" without saying whose. For a homeowner, the difference is the difference between FEMA money and no FEMA money.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Declaration</th><th>Who makes it</th><th>What it unlocks for homeowners</th></tr></thead>
+      <tbody>
+        <tr><td>Local emergency</td><td>A county or city</td><td>Local response, and California's price-gouging limits in that jurisdiction.</td></tr>
+        <tr><td>State of emergency (in place for Los Angeles and Ventura counties since December 2)</td><td>The Governor</td><td>State response and the California Disaster Assistance Act for local governments; price-gouging limits; California disaster loss tax rules; property tax payment deferral; a 24-month window to sue your property insurer; stricter penalties for unlicensed contractors.</td></tr>
+        <tr><td>Federal emergency declaration</td><td>The President</td><td>Usually federal support for emergency response; sometimes limited help for individuals.</td></tr>
+        <tr><td>Federal major disaster declaration with Individual Assistance</td><td>The President, at the Governor's request</td><td>FEMA's Individuals and Households Program for residents of the designated counties, and SBA disaster loans; it also opens the federal prior-year casualty loss election.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The path to a federal declaration usually runs like this: local and state officials assess the damage, often with FEMA in joint preliminary damage assessments; the Governor requests a declaration and specifies the kinds of help sought; the President approves or denies it. Individual Assistance is designated county by county, and counties can be added later. A federal declaration can also come with only Public Assistance, which pays governments for repairs to roads and public facilities, and no money for households.</p>
+
+  <h2>What to do now, before any declaration</h2>
+  <p>Nothing you'd do for FEMA conflicts with what you should be doing anyway. Do these now, so you're ready if Individual Assistance is approved.</p>
+  <ol class="steps">
+    <li><strong>Report damage to your county</strong> if it opens a damage survey or reporting tool. Counties use resident reports to build the damage assessments that support a declaration request.</li>
+    <li><strong>File your insurance claims.</strong> Homeowners, flood, FAIR Plan and DIC, whichever you have. FEMA will ask for the result.</li>
+    <li><strong>Document the damage</strong> with photos, video and a room-by-room list, as described in <a href="/guides/california-storm-flooding-mud-first-48-hours/">the first 48 hours</a>.</li>
+    <li><strong>Keep every receipt:</strong> hotels, rental housing, cleanup supplies, emergency repairs, medical costs and essential items you had to replace.</li>
+    <li><strong>Gather proof of who you are and where you live.</strong> A government ID, and proof of ownership and occupancy: a deed or property tax bill, a utility bill in your name at the address, insurance documents.</li>
+    <li><strong>Start the repairs that keep the house safe.</strong> Don't wait on a federal decision to dry the house. Mold from delay isn't something FEMA or any insurer is likely to pay for.</li>
+  </ol>
+
+  <h2>If Individual Assistance is approved: how to apply</h2>
+  <ul>
+    <li><strong>Online</strong> at DisasterAssistance.gov, or in the FEMA app.</li>
+    <li><strong>By phone</strong> at 1-800-621-3362.</li>
+    <li><strong>In person</strong> at a Disaster Recovery Center, if FEMA and the state open them in your area.</li>
+  </ul>
+  <p>FEMA announces an application deadline for each declaration, typically 60 days after it. You'll need the Social Security number of someone in the household, the damaged address and your current contact information, insurance details, household income, a description of the damage, and bank information for direct deposit. Expect a FEMA inspection, in person or remote; miss it and the application stalls. FEMA inspectors carry official identification and never charge a fee.</p>
+
+  <h2>What FEMA can pay in 2026–27</h2>
+  <p>FEMA's Individuals and Households Program (IHP) has two buckets, each with its own cap, adjusted every year for inflation. FEMA's Federal Register notice published in November 2026 sets the caps for disasters declared on or after October 1, 2026, so they would apply to a declaration for this storm.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Assistance</th><th>What it's for</th><th>Cap</th></tr></thead>
+      <tbody>
+        <tr><td>Housing assistance</td><td>Rental assistance while you can't live at home, and home repair to make the primary residence safe, sanitary and functional. Not a full restoration.</td><td>$46,400</td></tr>
+        <tr><td>Other needs assistance</td><td>Uninsured personal property, disaster-related medical and dental costs, transportation, moving and storage, cleanup items and other disaster-caused expenses.</td><td>$46,400</td></tr>
+        <tr><td>Serious Needs Assistance</td><td>A fast, flat payment for essentials such as food, water, medication, baby formula and emergency supplies.</td><td>$820</td></tr>
+        <tr><td>Displacement Assistance</td><td>Money for immediate housing needs if you can't return home because of the disaster.</td><td>Varies; shown in your decision letter</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Three things to understand about those numbers. They're <strong>caps, not typical awards</strong>; FEMA pays verified, uninsured, disaster-caused needs, and most households get much less. Home repair assistance is limited to what makes the home habitable, so it won't pay to replace flooring or finishes beyond that standard. And IHP "is not a substitute for insurance and cannot compensate for all losses," as FEMA itself puts it.</p>
+
+  <h2>Insurance comes first</h2>
+  <p>FEMA can't pay for anything another source has already paid for or will pay for. In practice:</p>
+  <ul>
+    <li><strong>Send FEMA your insurance decision.</strong> A settlement letter or denial letter from each insurer lets FEMA see what's left uncovered. Flood damage with no flood policy, or a denied mudslide claim, may be exactly what IHP is for.</li>
+    <li><strong>Tell FEMA if your insurance claim is slow,</strong> and keep it updated. Keep copies of everything you send.</li>
+    <li><strong>Repay duplicates.</strong> If your insurer later pays for something FEMA covered, FEMA will ask for that money back.</li>
+  </ul>
+  <p>Since FEMA's 2024 reforms, you <strong>no longer have to apply for a Small Business Administration loan</strong> before FEMA will consider you for certain kinds of help, and you can apply for an SBA loan at the same time. SBA disaster loans cover actual repair costs, which FEMA grants won't fully cover, so they're worth considering; see <a href="/guides/california-storm-damage-no-flood-insurance-money/">other sources of money</a>.</p>
+
+  <h2>California's extra grant: the State Supplemental Grant Program</h2>
+  <p>California is one of the states that adds its own money to FEMA's household grants. The <strong>State Supplemental Grant Program (SSGP)</strong>, run by the California Department of Social Services, can provide <strong>up to $10,000 more</strong> to households that have received the maximum award under FEMA's Individuals and Households Program for a declared disaster.</p>
+  <ul>
+    <li><strong>There's no separate application.</strong> FEMA transmits your file to the state automatically if you've reached the FEMA maximum.</li>
+    <li><strong>It only exists if FEMA does.</strong> SSGP follows a federal declaration with Individual Assistance; it doesn't operate after a state-only emergency.</li>
+    <li><strong>Typical grants are smaller.</strong> The Legislative Analyst's Office has reported that grants usually range from about $200 to $2,000, against the $10,000 cap.</li>
+  </ul>
+  <p>Because SSGP depends on reaching the FEMA maximum in a category, it pays to make sure FEMA has every eligible, documented expense. An appeal that raises your FEMA award to the maximum can open the state grant too.</p>
+
+  <h2>Why FEMA applications get denied, and how to fix each one</h2>
+  <p>A FEMA "ineligible" letter is often a request for documents, not a final answer. These are the common reasons and what fixes them.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Letter says</th><th>What it usually means</th><th>What to send</th></tr></thead>
+      <tbody>
+        <tr><td>Insufficient damage</td><td>The inspector found the home safe to live in.</td><td>Photos, contractor or building department findings, and a written description of what isn't safe or functional: no heat, no water, unsafe electrical, mold.</td></tr>
+        <tr><td>Insurance information needed</td><td>FEMA doesn't know what your insurer paid.</td><td>The settlement or denial letter from each insurer.</td></tr>
+        <tr><td>Couldn't verify identity</td><td>Public records didn't match your application.</td><td>A government-issued ID and the Social Security information requested.</td></tr>
+        <tr><td>Couldn't verify ownership or occupancy</td><td>FEMA's automated records search didn't confirm it.</td><td>A deed, property tax bill, mortgage statement or insurance policy for ownership; utility bills, a driver's license with the address or other listed documents for occupancy. FEMA accepts a self-declarative statement in limited cases, such as some inherited homes.</td></tr>
+        <tr><td>Duplicate application</td><td>Someone else at the same address already applied.</td><td>Proof that you're a separate household.</td></tr>
+        <tr><td>No contact or missed inspection</td><td>FEMA couldn't reach you.</td><td>Updated phone and address; ask for a new inspection.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Inherited homes are common in Los Angeles, often without an updated deed. If that's your situation, read FEMA's ownership verification guidance before you appeal; it lists the documents FEMA accepts and when a signed statement is enough.</p>
+
+  <h2>How to appeal</h2>
+  <ol class="steps">
+    <li><strong>Read the letter closely.</strong> It says which category was denied and why.</li>
+    <li><strong>Gather the documents that answer that specific reason.</strong> Since FEMA's 2024 reforms, you no longer need a signed appeal letter, though a short written explanation still helps.</li>
+    <li><strong>Submit within 60 days of the date on the letter,</strong> by uploading to the Upload Center at DisasterAssistance.gov, at a Disaster Recovery Center, by mail to FEMA's National Processing Service Center (P.O. Box 10055, Hyattsville, MD 20782-8055), or by fax to 800-827-8112.</li>
+    <li><strong>Put your application number and disaster number on every page.</strong></li>
+    <li><strong>Expect a decision</strong> usually within 30 days, though FEMA says it can take up to 90.</li>
+  </ol>
+
+  <h2>If no federal declaration comes</h2>
+  <p>Most storms never get Individual Assistance, and that's the likeliest outcome to plan around until a declaration is announced. Even without one, California homeowners in Los Angeles and Ventura counties have real options: property tax reassessment and payment deferral, a California income tax disaster loss deduction for Governor-proclaimed disasters, possibly a federal casualty loss deduction for state-declared disasters, and SBA loans if SBA makes its own declaration at the state's request. Those are covered in <a href="/guides/california-storm-damage-no-flood-insurance-money/">no flood insurance: where the money can come from</a>.</p>
+
+  <h2>Avoiding disaster scams</h2>
+  <ul>
+    <li><strong>FEMA never charges</strong> to apply, for an inspection or for help with an appeal.</li>
+    <li><strong>FEMA doesn't send, hire or endorse contractors</strong> for private home repairs. Anyone claiming to be "FEMA approved" is a warning sign.</li>
+    <li><strong>Inspectors carry official ID</strong> and won't ask for your bank password.</li>
+    <li><strong>Report fraud</strong> to FEMA's disaster fraud line and to the California Attorney General.</li>
+  </ul>
+</Article>
