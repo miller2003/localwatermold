@@ -1,0 +1,165 @@
+---
+import Article from "../../../src/layouts/Article.astro";
+---
+<Article
+  title="Why your house has 14 fans in it: how restoration companies decide how many air movers and dehumidifiers to use"
+  seoTitle="How Many Air Movers and Dehumidifiers Do You Need? (S500 Math)"
+  description="How air movers and dehumidifiers are sized under the IICRC S500, a worked example, and how to tell if your drying job has too much or too little."
+  eyebrow="Guide · Inside the industry"
+  dek="After a leak, a crew can fill a room with roaring air movers and humming dehumidifiers in under an hour. Each one is billed by the day, and the count can look arbitrary. It isn't supposed to be. The industry standard gives a starting formula, and once you know it, you can check whether your setup makes sense."
+  path="/guides/drying-equipment-how-many/"
+  crumbs={[{ name: "Guides", href: "/guides/" }, { name: "How much drying equipment?", href: "/guides/drying-equipment-how-many/" }]}
+  about={["Structural drying", "Air movers", "Dehumidifiers", "IICRC S500"]}
+  published="2026-12-04"
+  reviewed="2026-12-04"
+  summary={[
+    "<strong>Air movers evaporate water; dehumidifiers remove it from the air.</strong> A drying job needs both in balance, or water just moves from the walls into the air and back.",
+    "<strong>The IICRC S500 standard gives starting guidance for air movers</strong> based on the wet area: commonly cited as one per 10 to 16 linear feet of wet wall, plus additional units for wet floor and for wet walls and ceilings above two feet.",
+    "<strong>Dehumidification is sized from the volume of the drying area and the class of water loss,</strong> using a factor that converts cubic feet into pints of water removal per day.",
+    "<strong>The formulas are a starting point, not a quota.</strong> Daily moisture readings should drive adjustments: equipment added where drying stalls, removed where materials are dry.",
+    "<strong>You can check a setup yourself:</strong> count the units, compare them with the wet area on the moisture map, and confirm the dehumidifiers are actually producing water.",
+  ]}
+  faq={[
+    { q: "How many air movers do I need for water damage?", a: "The IICRC S500 standard has long given starting guidance of about one air mover for every 10 to 16 linear feet of wet wall, with more for large wet floor areas and for walls or ceilings wet above two feet. The final number depends on the materials, layout and daily readings." },
+    { q: "How many dehumidifiers are needed to dry a room?", a: "Dehumidification is calculated from the cubic feet of the drying area and the class of the water loss. The cubic feet are divided by a factor for the class and dehumidifier type to get the pints per day needed, then divided by each unit's rated capacity. A single room often needs one commercial unit; open floor plans or heavy saturation need more." },
+    { q: "Can I turn off the drying equipment at night?", a: "Usually not, unless the company tells you to or there's a safety concern. Drying depends on continuous airflow and dehumidification. Turning equipment off slows drying and can extend the job. Ask the company about noise or power concerns instead." },
+    { q: "Why does my dehumidifier have no water in it?", a: "Commercial units usually pump water out through a hose to a drain or sink, so there may be no bucket to see. If the hose isn't discharging water and the room still feels damp, ask the technician to check the setup." },
+    { q: "Will insurance pay for the electricity drying equipment uses?", a: "Drying equipment uses a lot of power for several days. Some insurers reimburse the added electricity cost as part of the claim when you show the increase. Ask your adjuster, and keep your utility bills." },
+  ]}
+  related={[
+    { href: "/guides/annotated-mitigation-invoice/", label: "A mitigation invoice, line by line" },
+    { href: "/guides/what-is-water-mitigation/", label: "What water mitigation is" },
+    { href: "/guides/sample-drying-log-explained/", label: "How to read a drying log" },
+    { href: "/guides/moisture-meters-thermal-cameras-is-it-dry/", label: "Is your house actually dry?" },
+  ]}
+  sources={[
+    { label: "IICRC: ANSI/IICRC S500 Standard for Professional Water Damage Restoration", href: "https://iicrc.org/s500/" },
+    { label: "AHAM: Dehumidifier capacity rating information", href: "https://www.aham.org/" },
+    { label: "EPA: A Brief Guide to Mold, Moisture and Your Home", href: "https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home" },
+  ]}
+>
+  <h2>What each machine does</h2>
+  <p>Structural drying is a simple idea carried out with physics. Water in wet materials has to evaporate into the air, then be removed from the air before it soaks back into something else. Each piece of equipment handles one part of that.</p>
+  <table>
+    <thead><tr><th>Equipment</th><th>Job</th><th>What it looks like</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Air mover</strong></td><td>Blows high-velocity air across wet surfaces to speed evaporation</td><td>Low, snail-shaped fans aimed along walls and floors</td></tr>
+      <tr><td><strong>Low-grain refrigerant (LGR) dehumidifier</strong></td><td>Pulls water out of the air by condensing it on cold coils; works at lower humidity than household units</td><td>A wheeled box with a drain hose</td></tr>
+      <tr><td><strong>Conventional refrigerant dehumidifier</strong></td><td>Same principle, less effective as air dries out</td><td>Similar, often smaller</td></tr>
+      <tr><td><strong>Desiccant dehumidifier</strong></td><td>Absorbs moisture with a desiccant wheel; useful in cold spaces and for dense materials</td><td>Often has ducting in and out</td></tr>
+      <tr><td><strong>Cavity or floor drying system</strong></td><td>Pushes or pulls air through wall cavities or hardwood floors</td><td>Hoses into small holes, or mats on the floor</td></tr>
+      <tr><td><strong>Air scrubber</strong></td><td>Filters airborne particles with a HEPA filter; used with demolition, contamination or mold</td><td>A box with a filter, sometimes ducted outside</td></tr>
+    </tbody>
+  </table>
+  <p>The balance matters. Too many air movers with too little dehumidification just raises the humidity in the room, which slows drying and can push moisture into dry materials. Too few air movers with plenty of dehumidification leaves wet materials sitting in still air.</p>
+
+  <h2>The air mover guidance</h2>
+  <p>The IICRC S500 standard, the reference most restoration companies and insurers use, gives starting guidance for how many air movers a drying job needs. Versions of the standard have refined it over the years, but the widely used approach counts units by the shape of the wet area:</p>
+  <ul>
+    <li><strong>Wet walls:</strong> about one air mover for every 10 to 16 linear feet of affected wall.</li>
+    <li><strong>Wet floor:</strong> additional air movers for large wet floor areas, commonly one for roughly every 50 to 70 square feet.</li>
+    <li><strong>Wet walls or ceilings above two feet:</strong> additional air movers, commonly one for roughly every 100 to 150 square feet.</li>
+    <li><strong>Insets and offsets:</strong> an extra unit for wall jogs and alcoves that airflow along the main wall won't reach.</li>
+  </ul>
+  <p>These are starting points. The technician adjusts for materials (hardwood and plaster dry slowly), for obstructions, and for what the readings show from day to day.</p>
+
+  <h2>The dehumidifier calculation</h2>
+  <p>Dehumidification is sized from the volume of air in the drying area and how much water the job is expected to release. The approach long published in the S500 works like this:</p>
+  <ol class="steps">
+    <li><strong>Measure the drying chamber</strong>: the space being dried, usually the wet rooms plus any open area they share air with. Multiply length by width by ceiling height to get cubic feet.</li>
+    <li><strong>Classify the loss.</strong> Class 1 is a small amount of water with little absorbed. Class 2 is a whole room with water wicked up walls less than about two feet. Class 3 is the most water, often from overhead with saturated walls and ceilings. Class 4 involves dense materials like hardwood, plaster or concrete that hold water deeply.</li>
+    <li><strong>Divide the cubic feet by a factor</strong> for that class and type of dehumidifier, to get the total pints per day of dehumidification needed.</li>
+    <li><strong>Divide that by each unit's rated capacity</strong> to get the number of units.</li>
+  </ol>
+  <p>The factors most commonly cited from the standard:</p>
+  <table>
+    <thead><tr><th>Class</th><th>Conventional refrigerant</th><th>Low-grain refrigerant</th></tr></thead>
+    <tbody>
+      <tr><td>Class 1</td><td>100</td><td>100</td></tr>
+      <tr><td>Class 2</td><td>40</td><td>50</td></tr>
+      <tr><td>Class 3</td><td>30</td><td>40</td></tr>
+      <tr><td>Class 4</td><td>Not typically used</td><td>50</td></tr>
+    </tbody>
+  </table>
+  <p>Desiccant units are usually sized differently, by how many times per hour they can exchange the air in the space. Current editions of the standard and manufacturers' guidance should be used for actual job planning; the point here is to show how the numbers are meant to connect.</p>
+
+  <h2>A worked example</h2>
+  <p>Take an illustrative clean-water leak: a dishwasher line fails, and water spreads through a kitchen and dining area, about 400 square feet of wet floor, with water wicked up the lower drywall on two walls. The kitchen and dining room are open to a living room, so the drying chamber is about 800 square feet with 8-foot ceilings.</p>
+  <table>
+    <thead><tr><th>Step</th><th>Calculation</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Drying chamber volume</td><td>800 SF × 8 ft</td><td>6,400 cubic feet</td></tr>
+      <tr><td>Class</td><td>Whole area wet, wicking under two feet</td><td>Class 2</td></tr>
+      <tr><td>Dehumidification needed (LGR)</td><td>6,400 ÷ 50</td><td>128 pints per day</td></tr>
+      <tr><td>Units, if each is rated about 70 pints per day</td><td>128 ÷ 70</td><td>2 dehumidifiers</td></tr>
+      <tr><td>Air movers for walls</td><td>58 LF of wet wall ÷ 10 to 16</td><td>4 to 6</td></tr>
+      <tr><td>Air movers for floor</td><td>About 260 SF of wet carpet ÷ 50 to 70</td><td>4 to 5</td></tr>
+      <tr><td>Air movers, total starting point</td><td></td><td>About 8 to 11</td></tr>
+    </tbody>
+  </table>
+  <p>So a setup of about ten air movers and two LGR dehumidifiers is in the range the guidance points to. If the same job showed up with twenty air movers and five dehumidifiers, that would deserve a question. If it showed up with three air movers and a household dehumidifier, that would deserve one too. This example matches the job in <a href="/guides/annotated-mitigation-invoice/">our annotated mitigation invoice</a>.</p>
+
+  <h2>How technicians know the equipment is working</h2>
+  <p>Restoration technicians track the air as well as the materials, using a thermo-hygrometer to read temperature and relative humidity. From those they calculate the amount of water vapor actually in the air, expressed in <strong>grains per pound</strong> (GPP) of dry air. Relative humidity alone can mislead, because it changes with temperature; GPP doesn't.</p>
+  <p>On a working setup, GPP in the drying area should fall well below the GPP of the unaffected parts of the house within the first day, and the air coming out of each dehumidifier should be markedly drier than the air going in. If the drying-room GPP stays close to the rest of the house, the dehumidifiers aren't keeping up with the evaporation the air movers are creating. Those numbers belong in the daily log, and they're the clearest evidence that the equipment count is right.</p>
+
+  <h2>Days matter as much as units</h2>
+  <p>Equipment is billed per unit per 24-hour period, so the bill is units times days. Ten air movers for four days is forty air mover days; for seven days it's seventy. The number of days should be driven by daily moisture readings:</p>
+  <ul>
+    <li>Readings are taken on wet materials and compared with readings on unaffected materials of the same type, the dry standard.</li>
+    <li>As each area reaches the dry standard, its equipment should come out.</li>
+    <li>If readings stop improving, the technician should change something: reposition units, add dehumidification, open a cavity, or remove a material that won't dry.</li>
+  </ul>
+  <p>A setup that doesn't change for days, then disappears all at once, is a sign that monitoring may have been light. See <a href="/guides/sample-drying-log-explained/">how to read a drying log</a>.</p>
+
+  <h2>Why some areas take longer than others</h2>
+  <p>Daily readings rarely fall evenly. A typical job sees open drywall and carpet dry first, then the subfloor, then the stubborn spots: the bottom plate of a wall, the subfloor under a toe kick, the corner where two wet walls meet, the plaster in an older house. Insulated exterior walls dry more slowly than interior partitions, and walls with vinyl wallpaper or oil-based paint hold moisture behind a barrier.</p>
+  <p>Good technicians respond to the slow areas specifically: moving an air mover closer, drilling a cavity for air injection, removing baseboard that's trapping moisture, or deciding a material won't dry and removing it. What you want to see in the logs is that attention. What you don't want is the entire setup running at full strength for days to finish one corner.</p>
+
+  <h2>Specialty drying: heat, mats and tents</h2>
+  <p>Some jobs call for methods beyond the standard air mover and dehumidifier setup.</p>
+  <ul>
+    <li><strong>Hardwood floor drying systems</strong> use panels or mats on the floor connected to a vacuum or blower, drawing moisture out through the boards. They run for days or weeks and can save a floor that would otherwise be replaced. See <a href="/guides/water-damaged-hardwood-floors/">water-damaged hardwood floors</a>.</li>
+    <li><strong>Drying tents or chambers</strong> enclose a small area with plastic so a single dehumidifier and air mover can dry it intensely, useful for a localized saturated section.</li>
+    <li><strong>Heat drying</strong> uses heaters, sometimes with desiccant dehumidifiers, to raise material temperature and speed evaporation. It can shorten drying in the right conditions and needs careful monitoring to avoid damaging finishes.</li>
+    <li><strong>Desiccant dehumidification</strong> works well in cold spaces such as unheated basements and crawl spaces, where refrigerant units struggle.</li>
+  </ul>
+  <p>Each method has its own equipment line on the invoice. Ask why it's being used and what it's expected to save.</p>
+
+  <h2>Why setups vary between companies</h2>
+  <p>Two companies can look at the same leak and place different equipment, for reasons that are legitimate and reasons that aren't.</p>
+  <ul>
+    <li><strong>Legitimate:</strong> different equipment models with different capacities; a decision to dry cabinets or cavities in place rather than remove them, which adds specialty equipment; a cold house or a humid climate; dense materials that need more time.</li>
+    <li><strong>Less defensible:</strong> standard "packages" placed regardless of the size of the loss; equipment left long after readings show dry; units placed in rooms that the moisture map shows were never wet.</li>
+  </ul>
+  <p>Insurers know the guidance too. Equipment counts far above it are a common reason mitigation invoices get reduced, and when that happens, the homeowner can end up in the middle. That's another reason a clear moisture map and daily logs protect you.</p>
+
+  <h2>What you can check without any training</h2>
+  <ol class="steps">
+    <li><strong>Count the units</strong> on the first day and photograph the setup.</li>
+    <li><strong>Compare with the moisture map.</strong> Equipment should be in and around the wet areas, not throughout the house.</li>
+    <li><strong>Check the dehumidifier drain.</strong> The hose should be discharging water into a sink, tub or drain, especially in the first days.</li>
+    <li><strong>Feel the air.</strong> A well-set drying room usually feels warm and dry, not cool and clammy.</li>
+    <li><strong>Watch for daily visits.</strong> Someone should be taking readings and adjusting equipment.</li>
+    <li><strong>Count again on the last day</strong> and compare with the invoice.</li>
+  </ol>
+
+  <h2>Living with the equipment</h2>
+  <ul>
+    <li><strong>Leave it on.</strong> Turning equipment off overnight slows drying and can extend the job. If noise is a problem in a bedroom, ask whether placement can change.</li>
+    <li><strong>Don't open windows</strong> unless the technician advises it. Outdoor air can be wetter than the air the dehumidifiers are producing.</li>
+    <li><strong>Keep the heat at a normal temperature</strong>, or as directed. Warm air holds more moisture and helps evaporation.</li>
+    <li><strong>Watch the circuits.</strong> Several machines can overload a household circuit. Crews usually spread the load; tell them if breakers trip.</li>
+    <li><strong>Keep utility bills.</strong> Some insurers reimburse the added electricity.</li>
+    <li><strong>Keep children and pets away</strong> from cords and air mover intakes.</li>
+  </ul>
+
+  <h2>Questions to ask on the call with a restoration company</h2>
+  <ul>
+    <li>"How do you decide how many air movers and dehumidifiers to set?"</li>
+    <li>"Do you use low-grain refrigerant or desiccant dehumidifiers for jobs like mine?"</li>
+    <li>"Will a technician take readings every day and adjust the equipment?"</li>
+    <li>"When an area reaches the drying goal, how soon is that equipment removed?"</li>
+    <li>"Will my drying logs show the equipment on site each day?"</li>
+  </ul>
+</Article>
